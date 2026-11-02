@@ -1,0 +1,292 @@
+{
+ "log": "/home/aledolme/home/RIGOLETTO/cva6_and_mage/reports/profile-sweep-data-O2/u1_func_traced.log",
+ "elf": "/home/aledolme/home/RIGOLETTO/cva6_and_mage/reports/profile-sweep-data-O2/u1_func_traced.elf",
+ "kind": "nttp",
+ "report": {
+  "magic": 1347571526,
+  "variant": 1,
+  "hw_errs": 0,
+  "sw_ref_cyc": 49958,
+  "sw_ref_ins": 40276,
+  "sw32_o0_cyc": 30092,
+  "sw32_o0_ins": 20295,
+  "sw32_o0_errs": 0,
+  "sw32_o2_cyc": 29728,
+  "sw32_o2_ins": 20298,
+  "sw32_o2_errs": 0,
+  "swref_o2_cyc": 49994,
+  "swref_o2_ins": 40277,
+  "swref_o2_errs": 0,
+  "t_zeta": 2354,
+  "t_clear": 1556,
+  "t_cfg_static": 178,
+  "t_load": 2712,
+  "t_read": 4119,
+  "t_cfg_stage": 2531,
+  "t_run": 2554,
+  "cfg_s0": 344,
+  "cfg_s1": 315,
+  "cfg_s2": 312,
+  "cfg_s3": 312,
+  "cfg_s4": 312,
+  "cfg_s5": 312,
+  "cfg_s6": 312,
+  "cfg_s7": 312,
+  "run_s0": 328,
+  "run_s1": 318,
+  "run_s2": 318,
+  "run_s3": 318,
+  "run_s4": 318,
+  "run_s5": 318,
+  "run_s6": 318,
+  "run_s7": 318,
+  "run_t0_s0": 59103,
+  "run_t0_s1": 59773,
+  "run_t0_s2": 60423,
+  "run_t0_s3": 61073,
+  "run_t0_s4": 61723,
+  "run_t0_s5": 62373,
+  "run_t0_s6": 63023,
+  "run_t0_s7": 63673,
+  "run_t1_s0": 59431,
+  "run_t1_s1": 60091,
+  "run_t1_s2": 60741,
+  "run_t1_s3": 61391,
+  "run_t1_s4": 62041,
+  "run_t1_s5": 62691,
+  "run_t1_s6": 63341,
+  "run_t1_s7": 63991,
+  "sentinel": 1515870810
+ },
+ "windows": {
+  "sw_ref": {
+   "cycles": 49958,
+   "mcycle_t0": 1943,
+   "instr": 40271,
+   "ctrl_st": 0,
+   "ctrl_ld": 0,
+   "spm_st": 0,
+   "spm_ld": 0
+  },
+  "t_zeta": {
+   "cycles": 2354,
+   "mcycle_t0": 51915,
+   "instr": 1289,
+   "ctrl_st": 0,
+   "ctrl_ld": 0,
+   "spm_st": 256,
+   "spm_ld": 0
+  },
+  "t_clear": {
+   "cycles": 1556,
+   "mcycle_t0": 54275,
+   "instr": 774,
+   "ctrl_st": 0,
+   "ctrl_ld": 0,
+   "spm_st": 256,
+   "spm_ld": 0
+  },
+  "t_cfg_static": {
+   "cycles": 178,
+   "mcycle_t0": 55837,
+   "instr": 67,
+   "ctrl_st": 16,
+   "ctrl_ld": 2,
+   "spm_st": 0,
+   "spm_ld": 0
+  },
+  "t_load": {
+   "cycles": 2712,
+   "mcycle_t0": 56021,
+   "instr": 1285,
+   "ctrl_st": 0,
+   "ctrl_ld": 0,
+   "spm_st": 256,
+   "spm_ld": 0
+  },
+  "cfg_s0": {
+   "cycles": 344,
+   "mcycle_t0": 58753,
+   "instr": 112,
+   "ctrl_st": 33,
+   "ctrl_ld": 0,
+   "spm_st": 0,
+   "spm_ld": 0
+  },
+  "run_s0": {
+   "cycles": 328,
+   "mcycle_t0": 59103,
+   "instr": 76,
+   "ctrl_st": 1,
+   "ctrl_ld": 22,
+   "spm_st": 0,
+   "spm_ld": 0
+  },
+  "cfg_s1": {
+   "cycles": 315,
+   "mcycle_t0": 59452,
+   "instr": 117,
+   "ctrl_st": 33,
+   "ctrl_ld": 0,
+   "spm_st": 0,
+   "spm_ld": 0
+  },
+  "run_s1": {
+   "cycles": 318,
+   "mcycle_t0": 59773,
+   "instr": 79,
+   "ctrl_st": 1,
+   "ctrl_ld": 23,
+   "spm_st": 0,
+   "spm_ld": 0
+  },
+  "cfg_s2": {
+   "cycles": 312,
+   "mcycle_t0": 60105,
+   "instr": 116,
+   "ctrl_st": 33,
+   "ctrl_ld": 0,
+   "spm_st": 0,
+   "spm_ld": 0
+  },
+  "run_s2": {
+   "cycles": 318,
+   "mcycle_t0": 60423,
+   "instr": 79,
+   "ctrl_st": 1,
+   "ctrl_ld": 23,
+   "spm_st": 0,
+   "spm_ld": 0
+  },
+  "cfg_s3": {
+   "cycles": 312,
+   "mcycle_t0": 60755,
+   "instr": 117,
+   "ctrl_st": 33,
+   "ctrl_ld": 0,
+   "spm_st": 0,
+   "spm_ld": 0
+  },
+  "run_s3": {
+   "cycles": 318,
+   "mcycle_t0": 61073,
+   "instr": 79,
+   "ctrl_st": 1,
+   "ctrl_ld": 23,
+   "spm_st": 0,
+   "spm_ld": 0
+  },
+  "cfg_s4": {
+   "cycles": 312,
+   "mcycle_t0": 61405,
+   "instr": 116,
+   "ctrl_st": 33,
+   "ctrl_ld": 0,
+   "spm_st": 0,
+   "spm_ld": 0
+  },
+  "run_s4": {
+   "cycles": 318,
+   "mcycle_t0": 61723,
+   "instr": 79,
+   "ctrl_st": 1,
+   "ctrl_ld": 23,
+   "spm_st": 0,
+   "spm_ld": 0
+  },
+  "cfg_s5": {
+   "cycles": 312,
+   "mcycle_t0": 62055,
+   "instr": 117,
+   "ctrl_st": 33,
+   "ctrl_ld": 0,
+   "spm_st": 0,
+   "spm_ld": 0
+  },
+  "run_s5": {
+   "cycles": 318,
+   "mcycle_t0": 62373,
+   "instr": 79,
+   "ctrl_st": 1,
+   "ctrl_ld": 23,
+   "spm_st": 0,
+   "spm_ld": 0
+  },
+  "cfg_s6": {
+   "cycles": 312,
+   "mcycle_t0": 62705,
+   "instr": 116,
+   "ctrl_st": 33,
+   "ctrl_ld": 0,
+   "spm_st": 0,
+   "spm_ld": 0
+  },
+  "run_s6": {
+   "cycles": 318,
+   "mcycle_t0": 63023,
+   "instr": 79,
+   "ctrl_st": 1,
+   "ctrl_ld": 23,
+   "spm_st": 0,
+   "spm_ld": 0
+  },
+  "cfg_s7": {
+   "cycles": 312,
+   "mcycle_t0": 63355,
+   "instr": 117,
+   "ctrl_st": 33,
+   "ctrl_ld": 0,
+   "spm_st": 0,
+   "spm_ld": 0
+  },
+  "run_s7": {
+   "cycles": 318,
+   "mcycle_t0": 63673,
+   "instr": 79,
+   "ctrl_st": 1,
+   "ctrl_ld": 23,
+   "spm_st": 0,
+   "spm_ld": 0
+  },
+  "t_read": {
+   "cycles": 4119,
+   "mcycle_t0": 64104,
+   "instr": 1286,
+   "ctrl_st": 0,
+   "ctrl_ld": 0,
+   "spm_st": 0,
+   "spm_ld": 256
+  },
+  "sw32_o0": {
+   "cycles": 30092,
+   "mcycle_t0": 72621,
+   "instr": 20291,
+   "ctrl_st": 0,
+   "ctrl_ld": 0,
+   "spm_st": 0,
+   "spm_ld": 0
+  },
+  "sw32_o2": {
+   "cycles": 29728,
+   "mcycle_t0": 107083,
+   "instr": 20292,
+   "ctrl_st": 0,
+   "ctrl_ld": 0,
+   "spm_st": 0,
+   "spm_ld": 0
+  },
+  "swref_o2": {
+   "cycles": 49994,
+   "mcycle_t0": 141188,
+   "instr": 40272,
+   "ctrl_st": 0,
+   "ctrl_ld": 0,
+   "spm_st": 0,
+   "spm_ld": 0
+  }
+ },
+ "host_check": {
+  "hw_out_vs_host_mismatches": 0,
+  "gold_out_vs_host_mismatches": 0
+ }
+}

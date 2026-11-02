@@ -1,0 +1,50 @@
+{
+ "nttp1u": {
+  "log": "verif/sim/out_2026-11-02/veri-testharness_sim/nttp1u.cv32a60x.log",
+  "host_check": {
+   "hw_out_vs_host_mismatches": 0,
+   "gold_out_vs_host_mismatches": 0
+  },
+  "prof_report_equal_to_committed_untraced_run": true
+ },
+ "nttp1u_raw": {
+  "log": "verif/sim/out_2026-11-02/veri-testharness_sim/nttp1u_raw.cv32a60x.log",
+  "host_check": {
+   "hw_out_vs_host_mismatches": 0,
+   "gold_out_vs_host_mismatches": 0
+  },
+  "prof_report_equal_to_committed_untraced_run": true
+ },
+ "nttp2u": {
+  "log": "verif/sim/out_2026-11-02/veri-testharness_sim/nttp2u.cv32a60x.log",
+  "host_check": {
+   "hw_out_vs_host_mismatches": 0,
+   "gold_out_vs_host_mismatches": 0
+  },
+  "prof_report_equal_to_committed_untraced_run": true
+ },
+ "nttp2u_raw": {
+  "log": "verif/sim/out_2026-11-02/veri-testharness_sim/nttp2u_raw.cv32a60x.log",
+  "host_check": {
+   "hw_out_vs_host_mismatches": 0,
+   "gold_out_vs_host_mismatches": 0
+  },
+  "prof_report_equal_to_committed_untraced_run": true
+ },
+ "nttp4u": {
+  "log": "verif/sim/out_2026-11-02/veri-testharness_sim/nttp4u.cv32a60x.log",
+  "host_check": {
+   "hw_out_vs_host_mismatches": 0,
+   "gold_out_vs_host_mismatches": 0
+  },
+  "prof_report_equal_to_committed_untraced_run": true
+ },
+ "nttp4u_raw": {
+  "log": "verif/sim/out_2026-11-02/veri-testharness_sim/nttp4u_raw.cv32a60x.log",
+  "host_check": {
+   "hw_out_vs_host_mismatches": 0,
+   "gold_out_vs_host_mismatches": 0
+  },
+  "prof_report_equal_to_committed_untraced_run": true
+ }
+}

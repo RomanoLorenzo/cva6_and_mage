@@ -16,8 +16,15 @@
 #     committed instructions and the loads/stores to the Mage control port
 #     (0x5xxx_xxxx) and to the SpM (0xFxxx_xxxx). The pair deltas must equal
 #     the program's own numbers; this is checked.
+#  3. (--src) The final contents of hw_out[] (accelerator output) and of
+#     gold_out[] (the program's own reference ntt()) are rebuilt from the stores
+#     in the trace and compared with an NTT computed here on the host, from the
+#     zetas[] of the test source and the input the program uses. This is
+#     independent of the program's own compareOutputs() and of the optimisation
+#     level it was built with, so -O0 and -O2 runs are judged by the same
+#     reference.
 #
-# Usage: parse_log.py --log LOG --elf ELF --kind {nttp,nttb} [--json OUT]
+# Usage: parse_log.py --log LOG --elf ELF --kind {nttp,nttb} [--src C] [--json OUT]
 
 import argparse
 import json
@@ -67,6 +74,48 @@ def _riscv_prefix() -> str:
     return f"{riscv}/bin/{os.environ.get('CV_SW_PREFIX', 'riscv-none-elf-')}"
 
 
+def host_ntt(src: str) -> list:
+    """Reference ntt() of the tests (Dilithium, Montgomery), on the host, for
+    the input vec_in[i] = (int32_t)(i * 17) - 123 that every benchmark uses."""
+    text = pathlib.Path(src).read_text()
+    m = re.search(r"zetas\[N\] = \{(.*?)\};", text, re.S)
+    if not m:
+        raise SystemExit(f"zetas[] not found in {src}")
+    zetas = [int(x) for x in re.findall(r"-?\d+", m.group(1))]
+    assert len(zetas) == 256, len(zetas)
+    q, qinv = 8380417, 58728449
+
+    def s32(x):
+        x &= 0xFFFFFFFF
+        return x - (1 << 32) if x & 0x80000000 else x
+
+    def mont(a):            # a is the exact (int64_t) product
+        t = s32(s32(a) * qinv)
+        return (a - t * q) >> 32
+
+    a = [s32(i * 17) - 123 for i in range(256)]
+    k, ln = 0, 128
+    while ln > 0:
+        start = 0
+        while start < 256:
+            k += 1
+            z = zetas[k]
+            for j in range(start, start + ln):
+                t = mont(z * a[j + ln])
+                a[j + ln] = s32(a[j] - t)
+                a[j] = s32(a[j] + t)
+            start = j + 1 + ln
+        ln >>= 1
+    return [x & 0xFFFFFFFF for x in a]
+
+
+def local_symbol(elf: str, name: str):
+    try:
+        return symbol(elf, name)
+    except SystemExit:
+        return None
+
+
 def mcycle_pcs(elf: str) -> set:
     """PCs of every csrr that reads mcycle (CSR 0xb00)."""
     dis = subprocess.run([f"{_riscv_prefix()}objdump", "-d", elf], check=True,
@@ -79,13 +128,21 @@ def mcycle_pcs(elf: str) -> set:
     return pcs
 
 
-def parse(log: str, elf: str, kind: str) -> dict:
+def parse(log: str, elf: str, kind: str, src: str = None) -> dict:
     if kind == "nttb":
         base, fields = 0x80000000, NTTB_FIELDS
     else:
         base, fields = symbol(elf, "prof_report"), PROF_FIELDS
     top = base + 4 * len(fields)
     cyc_pcs = mcycle_pcs(elf)
+    # Arrays whose final contents are checked against the host reference.
+    arrays = {}
+    if src:
+        for name in ("hw_out", "gold_out"):
+            a = local_symbol(elf, name)
+            if a is None:
+                raise SystemExit(f"{elf}: symbol {name} not found")
+            arrays[name] = (a, {})
 
     report = {}
     reads = []          # (mcycle value, instr index)
@@ -106,6 +163,9 @@ def parse(log: str, elf: str, kind: str) -> dict:
                 addr = int(sm.group(1), 16)
                 if base <= addr < top:
                     report[fields[(addr - base) // 4]] = int(sm.group(2), 16)
+                for a0, mem in arrays.values():
+                    if a0 <= addr < a0 + 4 * 256:
+                        mem[(addr - a0) // 4] = int(sm.group(2), 16) & 0xFFFFFFFF
                 if (addr >> 28) == 0x5:
                     n_ctrl_st += 1
                 elif (addr >> 28) == 0xF:
@@ -162,8 +222,18 @@ def parse(log: str, elf: str, kind: str) -> dict:
     if mism:
         raise SystemExit(f"{log}: trace/program mismatch: {mism}")
 
-    return {"log": log, "elf": elf, "kind": kind, "report": report,
-            "windows": windows}
+    res = {"log": log, "elf": elf, "kind": kind, "report": report,
+           "windows": windows}
+    if src:
+        ref = host_ntt(src)
+        chk = {}
+        for name, (_, mem) in arrays.items():
+            if len(mem) != 256:
+                raise SystemExit(f"{log}: only {len(mem)} of 256 words of {name} stored")
+            vals = [mem[i] for i in range(256)]
+            chk[name + "_vs_host_mismatches"] = sum(v != r for v, r in zip(vals, ref))
+        res["host_check"] = chk
+    return res
 
 
 def main():
@@ -171,9 +241,10 @@ def main():
     ap.add_argument("--log", required=True)
     ap.add_argument("--elf", required=True)
     ap.add_argument("--kind", required=True, choices=sorted(WINDOWS))
+    ap.add_argument("--src", help="test source: check hw_out/gold_out against a host NTT")
     ap.add_argument("--json")
     a = ap.parse_args()
-    res = parse(a.log, a.elf, a.kind)
+    res = parse(a.log, a.elf, a.kind, a.src)
     txt = json.dumps(res, indent=1)
     if a.json:
         pathlib.Path(a.json).write_text(txt + "\n")

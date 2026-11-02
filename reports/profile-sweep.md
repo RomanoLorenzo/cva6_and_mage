@@ -214,7 +214,7 @@ Reading this table:
 - `int64_t` costs 1.67x at `-O2` (D/C) but only 1.16x at `-O0` (A/B). **`-O0` costs 5-6x.**
 - The accelerator path is also `-O0` code: scatter/gather and configuration are instruction-bound.
 - **Comparing C against today's `T_total` is unfair to the accelerator**: the baseline gets `-O2` and the driver does not. Comparing against A is far more unfair in the other direction.
-- The honest comparison, both sides at `-O2`, **has not been measured**. Until it is, no speedup should be quoted outside the project.
+- The honest comparison, both sides at `-O2`, was not measured here. It is now in [`profile-sweep-O2.md`](profile-sweep-O2.md): 1.86-2.83x on `T_total` against the 32-bit `-O2` baseline. Those are still project-internal numbers.
 - Hand-optimised SW (assembly, lazy reduction) would be faster than C. C is "the reference loop with sane compilation", not a strong baseline.
 
 ## 6. Scatter/gather: what the 18.4 k cycles actually are
@@ -268,6 +268,8 @@ The lab-ELF equivalence check of section 1 is manual (`make veri-testharness elf
 
 - One input vector, and a single run per configuration (justified: the simulation is deterministic).
 - `T_exec` was measured on the traced model. The traced and untraced runs agree in every `mcycle` field, which is the evidence that they behave identically.
-- The `-O2` baselines use a per-function `optimize` attribute inside an `-O0` file. A whole-file `-O2` build was not tried.
+- The `-O2` baselines use a per-function `optimize` attribute inside an `-O0` file. A whole-file `-O2` build was not tried here.
+  **Since measured** in [`profile-sweep-O2.md`](profile-sweep-O2.md): the whole-file numbers agree within 0.6 %.
 - The scatter/gather and `-O2`-driver savings are estimates, flagged as such. They are not measurements.
+  **Since measured** in [`profile-sweep-O2.md`](profile-sweep-O2.md): scatter + gather -63 % (18.4 k -> 6.8 k). What is left is bound by the MMIO path.
 - The original `results.png` was not available on this machine. The verdicts compare against the values quoted in the brief and in PLAN.md.

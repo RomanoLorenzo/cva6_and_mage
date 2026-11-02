@@ -1,0 +1,22 @@
+[INFO] Mage configuration match: cfg_ntt_4u_3stream.hjson
+       Test file: verif/tests/custom/mage_tests/nttb4u/nttb4u.c
+       Attached : ips/Mage-and-Rogue/config/dae/cfg_ntt_4u_3stream.hjson
+Mon, 02 Nov 2026 21:20:47 INFO     GCC Version: 13.3.0
+Mon, 02 Nov 2026 21:20:47 INFO     Spike Version: 1.1.1-dev 60e57248
+Mon, 02 Nov 2026 21:20:47 INFO     Verilator Version: Verilator 5.008 2023-03-04 rev v5.008 (mod)
+Mon, 02 Nov 2026 21:20:47 INFO     Creating output directory: /home/aledolme/home/RIGOLETTO/cva6_and_mage/verif/sim/out_2026-11-02
+Mon, 02 Nov 2026 21:20:47 INFO     Iteration number: 1
+Mon, 02 Nov 2026 21:20:47 INFO     Compiling test: ../tests/custom/mage_tests/nttb4u/nttb4u.c
+Mon, 02 Nov 2026 21:20:47 INFO     Processing ISS setup file: cva6.yaml
+Mon, 02 Nov 2026 21:20:47 INFO     Found matching ISS: veri-testharness
+Mon, 02 Nov 2026 21:20:47 INFO     Target: cv32a60x
+Mon, 02 Nov 2026 21:20:47 INFO     ISA rv32imc_zba_zbb_zbs_zbc_zicsr_zifencei
+Mon, 02 Nov 2026 21:20:47 INFO     [veri-testharness] Running ISS simulation: make veri-testharness target=cv32a60x variant=rv32imc_zba_zbb_zbs_zbc_zicsr_zifencei elf=/home/aledolme/home/RIGOLETTO/cva6_and_mage/verif/sim/out_2026-11-02/directed_tests/nttb4u.o path_var=/home/aledolme/home/RIGOLETTO/cva6_and_mage tool_path=/home/aledolme/home/RIGOLETTO/cva6_and_mage/tools/spike/bin isscomp_opts="" issrun_opts="+debug_disable=1 +ntb_random_seed=1668555639" isspostrun_opts="0x0000000080000000" log=/home/aledolme/home/RIGOLETTO/cva6_and_mage/verif/sim/out_2026-11-02/veri-testharness_sim/nttb4u.cv32a60x.log &> /home/aledolme/home/RIGOLETTO/cva6_and_mage/verif/sim/out_2026-11-02/veri-testharness_sim/nttb4u.cv32a60x.log.iss
+Mon, 02 Nov 2026 21:21:44 INFO     [veri-testharness] Running ISS simulation: /home/aledolme/home/RIGOLETTO/cva6_and_mage/verif/sim/out_2026-11-02/directed_tests/nttb4u.o ...done
+Mon, 02 Nov 2026 21:21:44 INFO     Processing ISS setup file: cva6.yaml
+Mon, 02 Nov 2026 21:21:44 INFO     Found matching ISS: veri-testharness
+Mon, 02 Nov 2026 21:21:44 INFO     Target: cv32a60x
+Mon, 02 Nov 2026 21:21:44 INFO     ISA rv32imc_zba_zbb_zbs_zbc_zicsr_zifencei
+Mon, 02 Nov 2026 21:21:44 INFO     veri-testharness sim log dir: /home/aledolme/home/RIGOLETTO/cva6_and_mage/verif/sim/out_2026-11-02/veri-testharness_sim
+
+/home/aledolme/home/RIGOLETTO/cva6_and_mage/verif/sim/out_2026-11-02/directed_tests/nttb4u.o

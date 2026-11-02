@@ -518,6 +518,11 @@ endif
 # (TRACE_FAST=1) build of a long benchmark exceeds cva6.py's default of 500 s,
 # and on timeout ariane_tb's SIGTERM handler still prints "*** SUCCESS ***".
 MAGESIM_ISS_TIMEOUT ?= 500
+# Syntax: make magesim TAR=<target file>.c MAGESIM_OPT=-O2
+# Extra compiler flags for the whole build (test, mage.c, syscalls.c). Empty by
+# default, so the default build stays at GCC's -O0 and earlier numbers stay
+# reproducible.
+MAGESIM_OPT ?=
 magesim:
 ifndef DV_SIMULATORS
 	$(error "DV_SIMULATORS is not set. Run 'source setup-env.sh' from root directory")
@@ -530,7 +535,7 @@ endif
 		--iss_timeout=$(MAGESIM_ISS_TIMEOUT) \
 		--c_tests ../tests/custom/mage_tests/$(TAR) \
 		--linker=../../config/gen_from_riscv_config/linker/link.ld \
-		--gcc_opts="-static -mcmodel=medany -fvisibility=hidden -nostdlib \
+		--gcc_opts="$(MAGESIM_OPT) -static -mcmodel=medany -fvisibility=hidden -nostdlib \
 		-nostartfiles -g ../tests/custom/common/syscalls.c \
 		../tests/custom/common/crt.S -lgcc \
 		-I../tests/custom/env -I../tests/custom/common \

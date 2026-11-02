@@ -1,0 +1,10 @@
+date: 2026-11-02T21:06:08+01:00
+host: AlessandraYOGA 6.6.87.2-microsoft-standard-WSL2
+repo HEAD: 746f5e76289277d9a2024f467fda397a585b8e78
+gitlink ips/Mage-and-Rogue: 3c18685d740a1e5574c831aebb3d38e1de565a9b
+checked-out ips/Mage-and-Rogue: 3c18685d740a1e5574c831aebb3d38e1de565a9b
+RISCV_CC: /home/aledolme/home/RIGOLETTO/cva6_and_mage/scripts/riscv-gcc-notls
+gcc: riscv-none-elf-gcc (xPack GNU RISC-V Embedded GCC x86_64) 13.3.0
+verilator: Verilator 5.008 2023-03-04 rev v5.008 (mod)
+attached at start: ips/Mage-and-Rogue/config/dae/cfg_ntt_1u_3stream.hjson
+MAGESIM_OPT: '-O2' (O2)

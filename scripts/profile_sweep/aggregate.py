@@ -12,7 +12,11 @@
 #       (FSM cycles in EXEC, parse_vcd.py).
 #   D = derived: arithmetic on measured numbers. The formula is given.
 #
-# Usage: aggregate.py DATA_DIR [--md OUT.md]
+# Usage: aggregate.py DATA_DIR [--md OUT.md] [--opt O0|O2]
+#
+# --opt only changes the labels of the software baselines: in a whole-file -O2
+# build (profile_sweep.sh OPT=-O2) every baseline is compiled at -O2, so A and D
+# are the same int64_t code and B and C the same 32-bit-only code.
 
 import argparse
 import json
@@ -22,14 +26,30 @@ UNITS = (1, 2, 4)
 VARIANTS = ("func", "raw")
 VNAME = {"func": "Func", "raw": "Raw"}
 
+# Software baseline labels, by the optimisation level of the whole build.
+SW_LABELS = {
+    "O0": {
+        "sw_ref":   ("A", "reference ntt(), int64_t montgomery, -O0", "reference, weak", "reference, int64, -O0"),
+        "sw32_o0":  ("B", "32-bit-only (mul/mulh), -O0", "32-bit, -O0", "32-bit only, -O0"),
+        "sw32_o2":  ("C", "32-bit-only (mul/mulh), -O2", "32-bit, -O2", "32-bit only, -O2"),
+        "swref_o2": ("D", "reference int64_t arithmetic, -O2", "int64, -O2", "reference, int64, -O2"),
+    },
+    "O2": {
+        "sw_ref":   ("A2", "reference ntt(), int64_t montgomery, whole-file -O2", "int64, -O2", "reference ntt(), int64, -O2"),
+        "sw32_o0":  ("B2", "32-bit-only ntt32() (mul/mulh), whole-file -O2", "32-bit, -O2", "ntt32(), 32-bit, -O2"),
+        "sw32_o2":  ("C2", "32-bit-only ntt32_o2(), whole-file -O2 (+ optimize(O2) attribute)", "32-bit, -O2", "ntt32_o2(), 32-bit, -O2"),
+        "swref_o2": ("D2", "int64_t ntt_ref_o2(), whole-file -O2 (+ optimize(O2) attribute)", "int64, -O2", "ntt_ref_o2(), int64, -O2"),
+    },
+}
+
 
 def load(d: pathlib.Path, name: str):
     p = d / name
     return json.loads(p.read_text()) if p.exists() else None
 
 
-def build(d: pathlib.Path) -> dict:
-    out = {"configs": {}, "legacy_nttb": {}}
+def build(d: pathlib.Path, opt: str = "O0") -> dict:
+    out = {"opt": opt, "configs": {}, "legacy_nttb": {}}
     for u in UNITS:
         nb = load(d, f"u{u}_nttb.json")
         if nb:
@@ -50,6 +70,8 @@ def build(d: pathlib.Path) -> dict:
             c["zeta_preload"] = r["t_zeta"]
             c["pong_clear"] = r["t_clear"]
             c["hw_errs"] = r["hw_errs"]
+            if "host_check" in p:
+                c["host_check"] = p["host_check"]
             c["cfg_s"] = [r[f"cfg_s{s}"] for s in range(8)]
             c["run_s"] = [r[f"run_s{s}"] for s in range(8)]
             for k in ("sw_ref", "sw32_o0", "sw32_o2", "swref_o2"):
@@ -184,19 +206,20 @@ def markdown(s: dict) -> str:
     L.append("### Software baselines (cycles, same binary, CVA6 cv32a60x) [M]\n")
     L.append(hdr)
     L.append(sep)
-    row("A. reference ntt(), int64_t montgomery, -O0", lambda c: c["sw_ref"])
-    row("B. 32-bit-only (mul/mulh), -O0", lambda c: c["sw32_o0"])
-    row("C. 32-bit-only (mul/mulh), -O2", lambda c: c["sw32_o2"])
-    row("D. reference int64_t arithmetic, -O2", lambda c: c["swref_o2"])
-    row("B/C/D mismatches vs A", lambda c: f"{c['sw32_o0_errs']}/{c['sw32_o2_errs']}/{c['swref_o2_errs']}")
-    row("HW mismatches vs A", lambda c: c["hw_errs"])
+    lab = SW_LABELS[s.get("opt", "O0")]
+    for k in ("sw_ref", "sw32_o0", "sw32_o2", "swref_o2"):
+        row(f"{lab[k][0]}. {lab[k][1]}", lambda c, k=k: c[k])
+    row(f"{lab['sw32_o0'][0]}/{lab['sw32_o2'][0]}/{lab['swref_o2'][0]} mismatches vs {lab['sw_ref'][0]}",
+        lambda c: f"{c['sw32_o0_errs']}/{c['sw32_o2_errs']}/{c['swref_o2_errs']}")
+    row(f"HW mismatches vs {lab['sw_ref'][0]}", lambda c: c["hw_errs"])
+    row("hw_out / gold_out mismatches vs host NTT (trace) [M]",
+        lambda c: f"{c['host_check']['hw_out_vs_host_mismatches']}/{c['host_check']['gold_out_vs_host_mismatches']}")
     L.append("")
     L.append("### Speedup on T_total (D = baseline / T_total)\n")
     L.append(hdr)
     L.append(sep)
-    for k, lab in (("sw_ref", "vs A (reference, weak)"), ("sw32_o0", "vs B (32-bit, -O0)"),
-                   ("sw32_o2", "vs C (32-bit, -O2)"), ("swref_o2", "vs D (int64, -O2)")):
-        row(lab, lambda c, k=k: f"{c[k] / c['T_total']:.2f}x")
+    for k in ("sw_ref", "sw32_o0", "sw32_o2", "swref_o2"):
+        row(f"vs {lab[k][0]} ({lab[k][2]})", lambda c, k=k: f"{c[k] / c['T_total']:.2f}x")
     L.append("")
     return "\n".join(L)
 
@@ -205,9 +228,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("data")
     ap.add_argument("--md")
+    ap.add_argument("--opt", default="O0", choices=sorted(SW_LABELS))
     a = ap.parse_args()
     d = pathlib.Path(a.data)
-    s = build(d)
+    s = build(d, a.opt)
     (d / "summary.json").write_text(json.dumps(s, indent=1) + "\n")
     md = markdown(s)
     if a.md:

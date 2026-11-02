@@ -10,11 +10,15 @@
 # Usage: plot.py summary.json results.png
 
 import json
+import pathlib
 import sys
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from aggregate import SW_LABELS  # noqa: E402
 
 SEGMENTS = [  # key, label, colour
     ("scatter",    "1. initial SpM write (scatter)",         "#4c72b0"),
@@ -29,6 +33,8 @@ SEGMENTS = [  # key, label, colour
 def main():
     s = json.load(open(sys.argv[1]))
     C = s["configs"]
+    opt = s.get("opt", "O0")
+    build = "GCC -O0 (default magesim build)" if opt == "O0" else f"whole-file GCC -{opt}"
     order = [f"U{u}_{v}" for u in (1, 2, 4) for v in ("func", "raw") if f"U{u}_{v}" in C]
     names = [f"U{C[k]['U']} {'Func' if C[k]['variant'] == 'func' else 'Raw'}" for k in order]
 
@@ -62,18 +68,17 @@ def main():
     xmax = max(C[k]["T_total"] for k in order)
     ax.set_xlim(0, xmax * 1.25)
     ax.set_title("ML-DSA forward NTT (n = 256) on Mage + CVA6: T_total by phase, "
-                 "every segment measured (labels are the segment's own cycles)",
-                 fontsize=11)
+                 "every segment measured (labels are the segment's own cycles)\n"
+                 f"software built with {build}", fontsize=11)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.09), ncol=3, fontsize=8.5,
               frameon=False)
     ax.grid(axis="x", alpha=0.3)
 
     # Software baselines against T_total, log scale, every bar labelled.
     k0 = order[0]
-    base = [("A. reference, int64, -O0", C[k0]["sw_ref"]),
-            ("B. 32-bit only, -O0", C[k0]["sw32_o0"]),
-            ("D. reference, int64, -O2", C[k0]["swref_o2"]),
-            ("C. 32-bit only, -O2", C[k0]["sw32_o2"])]
+    lab = SW_LABELS[opt]
+    base = [(f"{lab[k][0]}. {lab[k][3]}", C[k0][k])
+            for k in ("sw_ref", "sw32_o0", "swref_o2", "sw32_o2")]
     bars = base + [(f"{n} T_total", C[k]["T_total"]) for n, k in zip(names, order)]
     cols = ["#7f7f7f"] * len(base) + ["#4c72b0"] * len(order)
     xs = range(len(bars))

@@ -25,10 +25,17 @@
 # Environment knobs:
 #   UNITS="1 2 4"         configurations to run
 #   SKIP_TRACE=1          skip the traced T_exec runs
-#   OUT=<dir>             output directory (default reports/profile-sweep-data)
+#   OUT=<dir>             output directory (default reports/profile-sweep-data[-O2])
 #   PLOT_PYTHON=<python>  interpreter with matplotlib for the figure
 #                         (default python3; the figure is skipped if missing)
 #   MAGESIM_ISS_TIMEOUT=<s>  per-run timeout passed to make magesim (default 3600)
+#   OPT=-O2               build every program (test, mage.c, syscalls.c) with
+#                         whole-file -O2, via make magesim MAGESIM_OPT. Default
+#                         empty = the -O0 build all earlier numbers come from.
+#                         With OPT=-O2 the defaults become
+#                         OUT=reports/profile-sweep-data-O2 and the figure
+#                         reports/results-O2.png. Every ELF's DWARF producer
+#                         string is checked for the requested level.
 
 set -euo pipefail
 
@@ -36,7 +43,16 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 HERE="$REPO/scripts/profile_sweep"
 UNITS="${UNITS:-1 2 4}"
 SKIP_TRACE="${SKIP_TRACE:-0}"
-OUT="${OUT:-$REPO/reports/profile-sweep-data}"
+OPT="${OPT:-}"
+case "$OPT" in
+  "")   OTAG=O0; OSUF="" ;;
+  -O2)  OTAG=O2; OSUF="-O2" ;;
+  *)    echo "[profile_sweep] FATAL: OPT must be empty or -O2 (got '$OPT')" >&2; exit 1 ;;
+esac
+# Always set, so a stray MAGESIM_OPT in the caller's environment cannot leak in.
+export MAGESIM_OPT="$OPT"
+OUT="${OUT:-$REPO/reports/profile-sweep-data$OSUF}"
+FIG="$REPO/reports/results$OSUF.png"
 PLOT_PYTHON="${PLOT_PYTHON:-python3}"
 # cva6.py's default of 500 s (Verilator build + simulation) is too short for a
 # traced U4 run. On timeout ariane_tb still prints "*** SUCCESS ***", so the
@@ -71,6 +87,7 @@ START_CFG="$(cat "$REPO/.mage_attached_cfg" 2>/dev/null || true)"
   echo "gcc: $("$RISCV_CC" --version | head -1)"
   echo "verilator: $(verilator --version 2>/dev/null || echo '?')"
   echo "attached at start: ${START_CFG:-none}"
+  echo "MAGESIM_OPT: '${MAGESIM_OPT}' ($OTAG)"
 } > "$OUT/provenance.txt"
 cat "$OUT/provenance.txt"
 
@@ -92,6 +109,19 @@ regen() {   # $1 = config file name, e.g. cfg_ntt_2u_3stream.hjson
   echo "$st" | grep -q "Config: $cfg " || die "mage-attach --status does not report $cfg"
   echo "$st" | grep -q "Mage SW/RTL Config: $cfg (MATCH)" || die "SW/RTL config not MATCH for $cfg"
   rm -rf "$REPO/work-ver"
+}
+
+check_opt() {  # $1 = ELF: every C compilation unit must carry the requested -O level
+  local elf="$1" prods bad
+  prods="$("$RISCV/bin/${CV_SW_PREFIX:-riscv-none-elf-}readelf" --debug-dump=info "$elf" \
+           | grep 'DW_AT_producer' | grep 'GNU C')" || die "no DWARF producer in $elf"
+  if [ "$OTAG" = O0 ]; then
+    bad="$(echo "$prods" | grep -E ' -O[1-3sgz]?( |$)' || true)"
+  else
+    bad="$(echo "$prods" | grep -v -- " -$OTAG" || true)"
+  fi
+  [ -z "$bad" ] || die "$elf: compilation unit(s) not built at $OTAG: $bad"
+  echo "    opt check: $(echo "$prods" | wc -l) C units at $OTAG"
 }
 
 find_log() {  # $1 = test name, $2 = stamp file; prints the newest log written after the stamp
@@ -126,6 +156,7 @@ run_magesim() {  # $1 = test name, $2 = expected cfg, $3 = output tag; extra env
   grep -q '\*\*\* SUCCESS \*\*\* (tohost = 0)' "$lg.iss" || die "$t did not finish with tohost = 0 ($lg.iss)"
   cp "$lg" "$OUT/$tag.log"
   cp "$(dirname "$(dirname "$lg")")/directed_tests/$t.o" "$OUT/$tag.elf"
+  check_opt "$OUT/$tag.elf"
   grep -o 'SUCCESS.*' "$lg.iss" | sed 's/^/    /'
   rm -f "$stamp"
 }
@@ -140,9 +171,9 @@ for U in $UNITS; do
   run_magesim "nttb${U}u"     "$CFG" "u${U}_nttb"
   python3 "$HERE/parse_log.py" --kind nttb --log "$OUT/u${U}_nttb.log" --elf "$OUT/u${U}_nttb.elf" --json "$OUT/u${U}_nttb.json"
   run_magesim "nttp${U}u"     "$CFG" "u${U}_func_nttp"
-  python3 "$HERE/parse_log.py" --kind nttp --log "$OUT/u${U}_func_nttp.log" --elf "$OUT/u${U}_func_nttp.elf" --json "$OUT/u${U}_func_nttp.json"
+  python3 "$HERE/parse_log.py" --kind nttp --src "$TESTS/nttp${U}u/nttp${U}u.c" --log "$OUT/u${U}_func_nttp.log" --elf "$OUT/u${U}_func_nttp.elf" --json "$OUT/u${U}_func_nttp.json"
   run_magesim "nttp${U}u_raw" "$CFG" "u${U}_raw_nttp"
-  python3 "$HERE/parse_log.py" --kind nttp --log "$OUT/u${U}_raw_nttp.log" --elf "$OUT/u${U}_raw_nttp.elf" --json "$OUT/u${U}_raw_nttp.json"
+  python3 "$HERE/parse_log.py" --kind nttp --src "$TESTS/nttp${U}u_raw/nttp${U}u_raw.c" --log "$OUT/u${U}_raw_nttp.log" --elf "$OUT/u${U}_raw_nttp.elf" --json "$OUT/u${U}_raw_nttp.json"
 
   if [ "$SKIP_TRACE" != "1" ]; then
     # Traced build is a different model: start from an empty work-ver.
@@ -160,7 +191,7 @@ for U in $UNITS; do
       run_magesim "$T" "$CFG" "${TAG}_traced"
       wait "$VCD_PID" || die "VCD parse failed for $T (see $OUT/${TAG}_vcd.out)"
       rm -f "$SIM/verilator.vcd"
-      python3 "$HERE/parse_log.py" --kind nttp --log "$OUT/${TAG}_traced.log" --elf "$OUT/${TAG}_traced.elf" --json "$OUT/${TAG}_traced.json"
+      python3 "$HERE/parse_log.py" --kind nttp --src "$TESTS/$T/$T.c" --log "$OUT/${TAG}_traced.log" --elf "$OUT/${TAG}_traced.elf" --json "$OUT/${TAG}_traced.json"
       OD="$RISCV/bin/${CV_SW_PREFIX:-riscv-none-elf-}objdump"
       diff -q <("$OD" -d "$OUT/${TAG}_traced.elf" | tail -n +3) <("$OD" -d "$OUT/${TAG}_nttp.elf" | tail -n +3) >/dev/null \
         || die "traced and untraced binaries differ for $T"
@@ -176,9 +207,9 @@ if [ -n "$START_CFG" ]; then
 fi
 
 # ---- tables and figure ---------------------------------------------------------
-python3 "$HERE/aggregate.py" "$OUT" --md "$OUT/tables.md"
+python3 "$HERE/aggregate.py" "$OUT" --md "$OUT/tables.md" --opt "$OTAG"
 if "$PLOT_PYTHON" -c "import matplotlib" 2>/dev/null; then
-  "$PLOT_PYTHON" "$HERE/plot.py" "$OUT/summary.json" "$REPO/reports/results.png"
+  "$PLOT_PYTHON" "$HERE/plot.py" "$OUT/summary.json" "$FIG"
 else
   log "matplotlib not available for $PLOT_PYTHON: figure skipped (set PLOT_PYTHON)"
 fi
