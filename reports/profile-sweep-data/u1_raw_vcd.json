@@ -1,0 +1,75 @@
+{
+ "vcd": "/home/aledolme/home/RIGOLETTO/cva6_and_mage/verif/sim/verilator.vcd",
+ "fsm_signal": [
+  "TOP.ariane_testharness.i_mage_axi_wrapper.mage_wrapper_inst.mage_top_inst.fsm_inst.state"
+ ],
+ "cycle_signal": [
+  "TOP.ariane_testharness.i_ariane.i_cva6.csr_regfile_i.cycle_q"
+ ],
+ "episodes": [
+  {
+   "t_exec": 440743,
+   "mcycle_exec": 220358,
+   "t_done": 441279,
+   "mcycle_done": 220626,
+   "exec_cycles": 268,
+   "exec_cycles_mcycle": 268
+  },
+  {
+   "t_exec": 441881,
+   "mcycle_exec": 220927,
+   "t_done": 442417,
+   "mcycle_done": 221195,
+   "exec_cycles": 268,
+   "exec_cycles_mcycle": 268
+  },
+  {
+   "t_exec": 443019,
+   "mcycle_exec": 221496,
+   "t_done": 443555,
+   "mcycle_done": 221764,
+   "exec_cycles": 268,
+   "exec_cycles_mcycle": 268
+  },
+  {
+   "t_exec": 444139,
+   "mcycle_exec": 222056,
+   "t_done": 444675,
+   "mcycle_done": 222324,
+   "exec_cycles": 268,
+   "exec_cycles_mcycle": 268
+  },
+  {
+   "t_exec": 445277,
+   "mcycle_exec": 222625,
+   "t_done": 445813,
+   "mcycle_done": 222893,
+   "exec_cycles": 268,
+   "exec_cycles_mcycle": 268
+  },
+  {
+   "t_exec": 446417,
+   "mcycle_exec": 223195,
+   "t_done": 446953,
+   "mcycle_done": 223463,
+   "exec_cycles": 268,
+   "exec_cycles_mcycle": 268
+  },
+  {
+   "t_exec": 447559,
+   "mcycle_exec": 223766,
+   "t_done": 448095,
+   "mcycle_done": 224034,
+   "exec_cycles": 268,
+   "exec_cycles_mcycle": 268
+  },
+  {
+   "t_exec": 448709,
+   "mcycle_exec": 224341,
+   "t_done": 449245,
+   "mcycle_done": 224609,
+   "exec_cycles": 268,
+   "exec_cycles_mcycle": 268
+  }
+ ]
+}

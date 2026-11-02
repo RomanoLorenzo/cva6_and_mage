@@ -513,7 +513,11 @@ endif
 	@grep -ni "mem 0x80000080 0x" $(LOGFILE)
 	@grep -ni "mem 0x80000084 0x" $(LOGFILE)
 
-# Syntax: make magesim TAR=<target file>.c
+# Syntax: make magesim TAR=<target file>.c [MAGESIM_ISS_TIMEOUT=<s>]
+# The timeout covers the Verilator (re)build plus the simulation. A traced
+# (TRACE_FAST=1) build of a long benchmark exceeds cva6.py's default of 500 s,
+# and on timeout ariane_tb's SIGTERM handler still prints "*** SUCCESS ***".
+MAGESIM_ISS_TIMEOUT ?= 500
 magesim:
 ifndef DV_SIMULATORS
 	$(error "DV_SIMULATORS is not set. Run 'source setup-env.sh' from root directory")
@@ -523,6 +527,7 @@ ifndef TAR
 endif
 	@python3 ../../util/check_mage_cfg.py --test ../tests/custom/mage_tests/$(TAR)
 	@python3 cva6.py --target cv32a60x --iss=$(DV_SIMULATORS) --iss_yaml=cva6.yaml \
+		--iss_timeout=$(MAGESIM_ISS_TIMEOUT) \
 		--c_tests ../tests/custom/mage_tests/$(TAR) \
 		--linker=../../config/gen_from_riscv_config/linker/link.ld \
 		--gcc_opts="-static -mcmodel=medany -fvisibility=hidden -nostdlib \
