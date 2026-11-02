@@ -15,6 +15,7 @@ This directory contains standalone bare-metal C test applications designed to ru
 | **`bank_transfer/`** | `cfg_2x2_2x2_full.hjson` | Basic data movement and bank copy test across Mage Scratchpad Memory. |
 | **`xor_cpu_test/`** | `cfg_ntt_1u_3stream.hjson` | Verification of transparent hardware XOR mapping during linear CPU read and write operations. |
 | **`xor1u/`, `xor2u/`, `xor4u/`** | `cfg_ntt_*u_3stream.hjson` | Conflict-free bank address generation and verification for 1, 2, and 4 parallel computing units. |
+| **`bank_conflict/`** | `cfg_ntt_1u_3stream.hjson` | Concurrent CPU access to the SpM during EXEC (bank collisions vs disjoint banks) on the verified U1 NTT. Build with `MAGESIM_OPT=-O2`. See `reports/bank-conflict.md`. |
 
 ---
 

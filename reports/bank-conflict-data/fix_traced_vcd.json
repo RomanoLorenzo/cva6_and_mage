@@ -1,0 +1,3774 @@
+{
+ "vcd": "verif/sim/verilator.vcd",
+ "n_banks": 5,
+ "has_ext_conflict": true,
+ "global": {
+  "ext_req_cycles_rd": 12847,
+  "ext_req_cycles_wr": 8305,
+  "ext_req_pulses_rd": 6290,
+  "ext_req_pulses_wr": 8266,
+  "ext_req_maxrun": 4
+ },
+ "episodes": [
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 0,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 0,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 0,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 0,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 0,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 0,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 0,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 0,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 31,
+   "ext_stall_cycles": 15,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    16
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 36,
+   "ext_stall_cycles": 18,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    18
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 37,
+   "ext_stall_cycles": 17,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    20
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 34,
+   "ext_stall_cycles": 16,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    18
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 34,
+   "ext_stall_cycles": 16,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    18
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 36,
+   "ext_stall_cycles": 18,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    18
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 37,
+   "ext_stall_cycles": 17,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    20
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 35,
+   "ext_stall_cycles": 17,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    18
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 15,
+   "ext_stall_cycles": 1,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    14
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 17,
+   "ext_stall_cycles": 1,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    16
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 17,
+   "ext_stall_cycles": 1,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    16
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 16,
+   "ext_stall_cycles": 1,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    15
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 16,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    16
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 16,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    16
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 17,
+   "ext_stall_cycles": 1,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    16
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 17,
+   "ext_stall_cycles": 1,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    16
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 36,
+   "ext_stall_cycles": 18,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    9,
+    9,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 35,
+   "ext_stall_cycles": 17,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    9,
+    9,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 35,
+   "ext_stall_cycles": 17,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    9,
+    9,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 37,
+   "ext_stall_cycles": 17,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    10,
+    10,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 33,
+   "ext_stall_cycles": 15,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    9,
+    9,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 37,
+   "ext_stall_cycles": 17,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    10,
+    10,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 33,
+   "ext_stall_cycles": 15,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    9,
+    9,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 37,
+   "ext_stall_cycles": 17,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    10,
+    10,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 15,
+   "ext_stall_cycles": 1,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    14,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 17,
+   "ext_stall_cycles": 1,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    16,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 17,
+   "ext_stall_cycles": 2,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    15,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 17,
+   "ext_stall_cycles": 1,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    16,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 17,
+   "ext_stall_cycles": 3,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    14,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 17,
+   "ext_stall_cycles": 1,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    16,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 18,
+   "ext_stall_cycles": 2,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    16,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 17,
+   "ext_stall_cycles": 1,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    16,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 18,
+   "ext_stall_cycles": 2,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    16,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 19,
+   "ext_stall_cycles": 3,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    16,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 18,
+   "ext_stall_cycles": 2,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    16,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 19,
+   "ext_stall_cycles": 4,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    15,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 18,
+   "ext_stall_cycles": 2,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    16,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 18,
+   "ext_stall_cycles": 4,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    14,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 18,
+   "ext_stall_cycles": 2,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    16,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 18,
+   "ext_stall_cycles": 2,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    16,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 0,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    0
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 0,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    0
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 0,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    0
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 0,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    0
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 0,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    0
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 0,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    0
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 0,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    0
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 0,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    0
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 20,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    0
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    20
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 20,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    0
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    20
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 20,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    0
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    20
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 20,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    0
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    20
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 20,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    0
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    20
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 22,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    0
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    22
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 20,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    0
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    20
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 20,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    0
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    20
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 15,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    0
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    15
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 16,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    0
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    16
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 15,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    0
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    15
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 15,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    0
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    15
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 16,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    0
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    16
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 16,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    0
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    16
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 16,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    0
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    16
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 16,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    0
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    16
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 0,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 0,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 0,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 0,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 0,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 0,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 0,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "exec_cycles": 268,
+   "ext_raw_cycles": 0,
+   "ext_stall_cycles": 0,
+   "agu_req": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "ext_req": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_agu_rd": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coll_ext_wr": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+map_err=0 trap: bank0=4 bank1=4 load_err=0
+IDLE calibration (32 iters x 8): store 3677 cyc, load 5338 cyc
+mode      errs   acc rd_err wr_lost    win    ham iters first(idx hw gold)
+BASE         0     0      0       0   2658     56     0 -
+RD_TW      256   128      0       0   3836   3220    16 0 0x007c38ce 0x00de5ebc
+WR_TW      128   168      0       0   3470   2893    21 128 0xff3e067a 0xffb00794
+RD_SRC     256   128      0       0   3932   3312    16 0 0xffd19bf9 0x00de5ebc
+WR_SRC     256   160      0       0   3370   2792    20 0 0x008f5cf3 0x00de5ebc
+WR_DST     256   160      0       0   3383   2828    20 0 0x00a2b32a 0x00de5ebc
+CBASE        0     0      0       0   2684     68     0 -
+CDISJ_RD     0   128      0       0   3927   3283    16 -
+CDISJ_WR     0   160      0       0   3382   2768    20 -
+BASE2        0     0      0       0   2644     68     0 -

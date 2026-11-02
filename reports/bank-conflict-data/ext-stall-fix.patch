@@ -1,0 +1,99 @@
+diff --git a/hw/mage/dmem_decoder.sv.tpl b/hw/mage/dmem_decoder.sv.tpl
+index de39844..8e48daa 100644
+--- a/hw/mage/dmem_decoder.sv.tpl
++++ b/hw/mage/dmem_decoder.sv.tpl
+@@ -55,7 +55,9 @@ addr_lrs_width = max(bank_msb + 1, 17)
+   logic [           ${addr_lrs_width-1}:0] addr_lrs_2;
+   logic [          N_BANKS-1:0]         active_banks;
+ 
++  logic [          N_BANKS-1:0]         ext_dmem_req_dec;
+   logic [          N_BANKS-1:0]         ext_dmem_req;
++  logic                                 ext_conflict;
+   logic [          N_BANKS-1:0][   3:0] ext_dmem_be;
+   logic [          N_BANKS-1:0]         ext_dmem_req_d;
+   logic [          N_BANKS-1:0]         ext_dmem_we;
+@@ -140,39 +142,46 @@ addr_lrs_width = max(bank_msb + 1, 17)
+     if (is_dmem_address == 1'b1) begin
+ 
+       if (active_banks[0]) begin
+-        ext_dmem_req = {${n_age_tot-1}'d0, ext_dmem_req_i};
++        ext_dmem_req_dec = {${n_age_tot-1}'d0, ext_dmem_req_i};
+   %for i in range (1, n_age_tot):
+       end else if (active_banks[${i}]) begin
+     %if n_age_tot - i -1 == 0:
+-        ext_dmem_req = {ext_dmem_req_i, ${i}'b0};
++        ext_dmem_req_dec = {ext_dmem_req_i, ${i}'b0};
+     %else:
+-        ext_dmem_req = {${n_age_tot - i -1}'b0, ext_dmem_req_i, ${i}'b0};
++        ext_dmem_req_dec = {${n_age_tot - i -1}'b0, ext_dmem_req_i, ${i}'b0};
+     %endif
+   %endfor
+       end else begin
+-        ext_dmem_req = '0;
++        ext_dmem_req_dec = '0;
+       end
+ 
+       for (int i = 0; i < N_BANKS; i++) begin
+-        ext_dmem_we[i] = ext_dmem_req[i] & ext_dmem_we_i;
++        ext_dmem_we[i] = ext_dmem_req_dec[i] & ext_dmem_we_i;
+         ext_dmem_be[i] = ext_dmem_be_i;
+       end
+ 
+     end else begin
+-      ext_dmem_req = '0;
++      ext_dmem_req_dec = '0;
+       ext_dmem_we  = '0;
+       ext_dmem_be  = '0;
+     end
+   end
+ 
++  /*
++    Bank-conflict stall: in EXEC the AGU cannot wait, so it always owns a bank it
++    requests. An external request to such a bank is not granted (gnt low) and is
++    not forwarded to the SpM; the OBI master keeps it pending and retries.
++  */
++  assign ext_conflict   = (state_i == EXEC) && (|(ext_dmem_req_dec & agu_dmem_req_i));
++  assign ext_dmem_req   = ext_conflict ? '0 : ext_dmem_req_dec;
++  assign ext_dmem_gnt_o = ~ext_conflict;
++
+   always_ff @(posedge clk_i or negedge rst_n_i) begin
+     if (~rst_n_i) begin
+       ext_dmem_req_d   <= '0;
+       ext_dmem_valid_o <= '0;
+-      ext_dmem_gnt_o   <= '0;
+     end else begin
+       ext_dmem_valid_o <= |ext_dmem_req;
+-      ext_dmem_gnt_o   <= |ext_dmem_req;
+       ext_dmem_req_d   <= ext_dmem_req;
+     end
+   end
+diff --git a/hw/mage_wrapper.sv.tpl b/hw/mage_wrapper.sv.tpl
+index 3276a5d..4c6f24b 100644
+--- a/hw/mage_wrapper.sv.tpl
++++ b/hw/mage_wrapper.sv.tpl
+@@ -71,6 +71,7 @@ module mage_wrapper
+   logic   [32-1:0]                        ext_dmem_wdata;
+   logic   [32-1:0]                        ext_dmem_rdata;
+   logic                                                    ext_dmem_valid;
++  logic                                                    ext_dmem_gnt;
+ %endif
+ 
+   ////////////////////////////////////////////////////////////////
+@@ -141,7 +142,7 @@ module mage_wrapper
+       .agu_dmem_rdata_o(agu_dmem_rdata),
+       .dmem_rdata_i(dmem_rdata),
+       .ext_dmem_valid_o(ext_dmem_valid),
+-      .ext_dmem_gnt_o(),
++      .ext_dmem_gnt_o(ext_dmem_gnt),
+       .ext_dmem_rdata_o(ext_dmem_rdata)
+   );
+ 
+@@ -160,7 +161,7 @@ module mage_wrapper
+     endcase
+   end */
+ 
+-  assign slave_resp_o.gnt    = 1'b1;
++  assign slave_resp_o.gnt    = ext_dmem_gnt;
+   assign slave_resp_o.rvalid = ext_dmem_valid;
+   assign slave_resp_o.rdata  = ext_dmem_rdata;
+   assign ext_dmem_req        = slave_req_i.req;
