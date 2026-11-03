@@ -1,0 +1,23 @@
+%Warning-WIDTHTRUNC: hw/mage/access/age.sv:243:51: Logical operator LOGAND expects 1 bit on the RHS, but RHS's VARREF 'is_acc_store_2' generates 3 bits.
+%Warning-WIDTHTRUNC: hw/mage/access/age.sv:278:15: Operator ASSIGNDLY expects 1 bits on the Assign RHS, but Assign RHS's VARREF 'stream_lns_2' generates 3 bits.
+%Warning-WIDTHEXPAND: hw/mage/access/age.sv:357:44: Operator ADD expects 18 bits on the LHS, but LHS's SEL generates 10 bits.
+%Warning-WIDTHEXPAND: hw/mage/access/age.sv:357:44: Operator ADD expects 18 bits on the RHS, but RHS's SEL generates 10 bits.
+%Warning-WIDTHTRUNC: hw/mage/access/age.sv:357:25: Operator ASSIGN expects 10 bits on the Assign RHS, but Assign RHS's ADD generates 18 bits.
+%Warning-WIDTHEXPAND: hw/mage/access/age.sv:363:5: Operator CASE expects 6 bits on the Case Item, but Case Item's CONST '2'h0' generates 2 bits.
+%Warning-WIDTHEXPAND: hw/mage/access/age.sv:363:5: Operator CASE expects 6 bits on the Case Item, but Case Item's CONST '2'h1' generates 2 bits.
+%Warning-WIDTHEXPAND: hw/mage/access/age.sv:376:5: Operator CASE expects 6 bits on the Case Item, but Case Item's CONST '2'h0' generates 2 bits.
+%Warning-WIDTHEXPAND: hw/mage/access/age.sv:376:5: Operator CASE expects 6 bits on the Case Item, but Case Item's CONST '2'h1' generates 2 bits.
+%Warning-WIDTHEXPAND: hw/mage/access/age.sv:376:5: Operator CASE expects 6 bits on the Case Item, but Case Item's CONST '2'h2' generates 2 bits.
+%Warning-WIDTHEXPAND: hw/mage/access/k_controller.sv:37:21: Operator EQ expects 3 bits on the RHS, but RHS's SEL generates 2 bits.
+%Warning-WIDTHEXPAND: hw/mage/access/k_controller.sv:43:17: Operator ASSIGNDLY expects 3 bits on the Assign RHS, but Assign RHS's SEL generates 2 bits.
+%Warning-WIDTHTRUNC: hw/mage/configuration/peripheral_regs.sv:199:25: Operator ASSIGN expects 2 bits on the Assign RHS, but Assign RHS's SEL generates 3 bits.
+%Warning-WIDTHTRUNC: hw/mage/configuration/peripheral_regs.sv:200:25: Operator ASSIGN expects 2 bits on the Assign RHS, but Assign RHS's SEL generates 3 bits.
+%Warning-WIDTHTRUNC: hw/mage/configuration/peripheral_regs.sv:201:25: Operator ASSIGN expects 2 bits on the Assign RHS, but Assign RHS's SEL generates 3 bits.
+%Warning-SELRANGE: hw/mage/configuration/peripheral_regs.sv:337:51: Selection index out of range: 65:64 outside 63:0
+%Warning-SELRANGE: hw/mage/configuration/peripheral_regs.sv:338:51: Selection index out of range: 67:66 outside 63:0
+%Warning-SELRANGE: hw/mage/configuration/peripheral_regs.sv:339:51: Selection index out of range: 69:68 outside 63:0
+%Warning-SELRANGE: hw/mage/configuration/peripheral_regs.sv:340:51: Selection index out of range: 71:70 outside 63:0
+%Warning-SELRANGE: hw/mage/configuration/peripheral_regs.sv:341:51: Selection index out of range: 73:72 outside 63:0
+%Warning-SELRANGE: hw/mage/configuration/peripheral_regs.sv:342:51: Selection index out of range: 75:74 outside 63:0
+%Warning-SELRANGE: hw/mage/configuration/peripheral_regs.sv:343:51: Selection index out of range: 77:76 outside 63:0
+%Warning-SELRANGE: hw/mage/configuration/peripheral_regs.sv:344:51: Selection index out of range: 79:78 outside 63:0

@@ -1,0 +1,2 @@
+%Error: /home/aledolme/home/RIGOLETTO/cva6_and_mage/ips/Mage-and-Rogue/hw/mage/access/age.sv:207:3: syntax error, unexpected end
+%Error: Exiting due to 1 error(s)

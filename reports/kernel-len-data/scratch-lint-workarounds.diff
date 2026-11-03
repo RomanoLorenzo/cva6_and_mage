@@ -1,0 +1,140 @@
+--- a/hw/mage/access/age.sv
++++ b/hw/mage/access/age.sv
+@@ -168,7 +168,7 @@
+ 
+       // 3-reg stage
+       n_banks_2 <= '0;
+-      start_banks_2 <= '0;
++      start_bank_2 <= '0;
+       block_size_2 <= '0;
+       stream_lns_2 <= '0;
+       is_acc_store_2 <= '0;
+@@ -203,7 +203,6 @@
+         age_strides_0 <= age_strides_i;
+         age_stride_mode_0 <= age_stride_mode_i;
+       end
+-    end
+   end
+ 
+   ////////////////////////////////
+--- a/hw/mage/configuration/cfg_regs_ls_stream_sel.sv
++++ b/hw/mage/configuration/cfg_regs_ls_stream_sel.sv
+@@ -1,40 +1,16 @@
+-// Copyright 2025 Politecnico di Torino.
+-// Solderpad Hardware License, Version 2.1, see LICENSE.md for details.
+-// SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1
+-//
+-// File: cfg_regs_ls_stream_sel.sv
+-// Author: Alessio Naclerio
+-// Date: 26/02/2025
+-// Description: This module reorganizes configuration bits to properly assign them to the crossbars mux
+-
++// SCRATCH stand-in, shapes taken from generated mage_top.sv (k8). Not for the tree.
+ module cfg_regs_ls_stream_sel
+   import pea_pkg::*;
+   import agu_pkg::*;
+-  import xbar_pkg::*;
+ (
+-    input logic [N_BANKS_GROUP-1:0][N_BANKS_PER_STREAM-1:0][KMEM_SIZE-1:0][LOG_N_AGE_PER_STREAM-1:0] reg_cfg_l_stream_sel_i,
+-    input logic [N_BANKS_GROUP-1:0][N_BANKS_PER_STREAM-1:0][KMEM_SIZE-1:0][LOG_N_PE_PER_GROUP-1:0] reg_cfg_s_stream_sel_i,
++    input logic [N_AGE_TOT-1:0][KMEM_SIZE-1:0][1:0] reg_cfg_load_age_sel_i,
++    input logic [N_AGE_TOT-1:0][KMEM_SIZE-1:0][1:0] reg_cfg_pea_dmem_sel_i,
+     input logic [N_CFG_ADDR_BITS-1:0] rcfg_ctrl_addr_i,
+-    output logic [N_BANKS_GROUP-1:0][N_BANKS_PER_STREAM-1:0][LOG_N_AGE_PER_STREAM-1:0] l_stream_sel_o,
+-    output logic [N_BANKS_GROUP-1:0][N_BANKS_PER_STREAM-1:0][LOG_N_PE_PER_GROUP-1:0] s_stream_sel_o
++    output logic [N_AGE_TOT-1:0][1:0] load_age_sel_o,
++    output logic [N_AGE_TOT-1:0][1:0] pea_dmem_sel_o
+ );
+-
+-
+-  always_comb begin
+-    for (int i = 0; i < N_BANKS_GROUP; i = i + 1) begin
+-      for (int j = 0; j < N_BANKS_PER_STREAM; j = j + 1) begin
+-        l_stream_sel_o[i][j] = reg_cfg_l_stream_sel_i[i][j][rcfg_ctrl_addr_i];
+-      end
+-    end
++  always_comb for (int i = 0; i < N_AGE_TOT; i++) begin
++    load_age_sel_o[i] = reg_cfg_load_age_sel_i[i][rcfg_ctrl_addr_i];
++    pea_dmem_sel_o[i] = reg_cfg_pea_dmem_sel_i[i][rcfg_ctrl_addr_i];
+   end
+-
+-  always_comb begin
+-    for (int i = 0; i < N_BANKS_GROUP; i = i + 1) begin
+-      for (int j = 0; j < N_BANKS_PER_STREAM; j = j + 1) begin
+-        s_stream_sel_o[i][j] = reg_cfg_s_stream_sel_i[i][j][rcfg_ctrl_addr_i];
+-      end
+-    end
+-  end
+-
+-
+-endmodule : cfg_regs_ls_stream_sel
++endmodule
+--- a/hw/mage/configuration/cfg_regs_out_pea.sv
++++ b/hw/mage/configuration/cfg_regs_out_pea.sv
+@@ -1,27 +1,10 @@
+-// Copyright 2025 Politecnico di Torino.
+-// Solderpad Hardware License, Version 2.1, see LICENSE.md for details.
+-// SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1
+-//
+-// File: cfg_regs_out_pea.sv
+-// Author: Alessio Naclerio
+-// Date: 26/02/2025
+-// Description: This module arranges the selectors for PEA outputs and also chooses the correct selector based on the configuration address (rcfg_ctrl_addr_i)
+-
++// SCRATCH stand-in
+ module cfg_regs_out_pea
+   import pea_pkg::*;
+-  import xbar_pkg::*;
+ (
+-    input logic [N-1:0][1:0][KMEM_SIZE-1:0][LOG_M-1:0] reg_cfg_sel_out_pea_i,
++    input logic [N_OUT_PEA-1:0][KMEM_SIZE-1:0][1:0] reg_cfg_sel_out_pea_i,
+     input logic [N_CFG_ADDR_BITS-1:0] rcfg_ctrl_addr_i,
+-    output logic [N-1:0][1:0][LOG_M-1:0] sel_output_o
++    output logic [N_OUT_PEA-1:0][1:0] sel_output_o
+ );
+-
+-  always_comb begin
+-    for (int i = 0; i < N; i = i + 1) begin
+-      for (int j = 0; j < 2; j = j + 1) begin
+-        sel_output_o[i][j] = reg_cfg_sel_out_pea_i[i][j][rcfg_ctrl_addr_i];
+-      end
+-    end
+-  end
+-
+-endmodule : cfg_regs_out_pea
++  always_comb for (int i = 0; i < N_OUT_PEA; i++) sel_output_o[i] = reg_cfg_sel_out_pea_i[i][rcfg_ctrl_addr_i];
++endmodule
+--- a/hw/mage/configuration/peripheral_regs.sv
++++ b/hw/mage/configuration/peripheral_regs.sv
+@@ -105,9 +105,9 @@
+       end
+     end
+     //reg_static_n_timemux_cgra_pea_o = reg2hw.gen_cfg.s_n_t_mage_pea.q;
+-    reg_static_n_timemux_cgra_pea_out_regs_o = reg2hw.gen_cfg.s_n_t_mage_pea_out_regs.q;
+-    reg_static_n_timemux_cgra_xbar_o = reg2hw.gen_cfg.s_n_t_mage_xbar.q;
+-    reg_static_n_timemux_mage_o = reg2hw.gen_cfg.s_n_t_mage.q;
++    reg_static_n_timemux_cgra_pea_out_regs_o = reg2hw.gen_cfg.s_n_t_pea_sel_out_regs.q;
++    reg_static_n_timemux_cgra_xbar_o = reg2hw.gen_cfg.s_n_t_load_stream.q;
++    reg_static_n_timemux_mage_o = reg2hw.gen_cfg.s_n_t_agu.q;
+ 
+     ////////////////////////////////
+     //        AGE Strides         //
+--- a/hw/mage_top.sv
++++ b/hw/mage_top.sv
+@@ -42,6 +42,7 @@
+   ////////////////////////////////////////////////////////////////
+   logic [NBIT_II-1:0] reg_II;
+   logic reg_static_n_timemux_mage;
++  logic [N-1:0][M-1:0] reg_static_n_timemux_cgra_pea;
+   logic reg_static_n_timemux_cgra_pea_out_regs;
+   logic reg_static_n_timemux_cgra_xbar;
+   ////////////////////////////////////////////////////////////////
+@@ -244,7 +245,7 @@
+   end
+ 
+   always_comb begin
+-    if (reg_static_n_timemux_cgra_pea) begin
++    if (&reg_static_n_timemux_cgra_pea) begin
+       actual_cfg_addr_pea = '0;
+     end else begin
+       actual_cfg_addr_pea = cfg_addr;

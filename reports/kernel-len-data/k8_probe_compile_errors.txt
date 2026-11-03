@@ -1,0 +1,10 @@
+[INFO] Mage configuration match: cfg_ntt_1u_3stream_k8.hjson
+../../ips/Mage-and-Rogue/sw/mage_cva6.h:84:72: error: 'MAGE_CFG_MAGE_AGE_0_REG_OFFSET' undeclared (first use in this function); did you mean 'MAGE_CFG_MAGE_AGE_0_4_REG_OFFSET'?
+../../ips/Mage-and-Rogue/sw/mage_cva6.h:74:72: error: 'MAGE_CFG_PE_00_REG_OFFSET' undeclared (first use in this function); did you mean 'MAGE_CFG_PE_00_3_REG_OFFSET'?
+../../ips/Mage-and-Rogue/sw/mage_cva6.h:76:72: error: 'MAGE_OUT_PEA_SEL_REG_OFFSET' undeclared (first use in this function); did you mean 'MAGE_OUT_PEA_SEL_0_REG_OFFSET'?
+../../ips/Mage-and-Rogue/sw/mage_cva6.h:74:72: error: 'MAGE_CFG_PE_00_REG_OFFSET' undeclared (first use in this function); did you mean 'MAGE_CFG_PE_00_3_REG_OFFSET'?
+../../ips/Mage-and-Rogue/sw/mage_cva6.h:24:62: error: 'MAGE_CFG_PE_00_REG_OFFSET' undeclared (first use in this function); did you mean 'MAGE_CFG_PE_00_3_REG_OFFSET'?
+../../ips/Mage-and-Rogue/sw/mage_cva6.h:52:63: error: 'MAGE_CFG_MAGE_AGE_0_REG_OFFSET' undeclared (first use in this function); did you mean 'MAGE_CFG_MAGE_AGE_0_4_REG_OFFSET'?
+../../ips/Mage-and-Rogue/sw/mage_cva6.h:52:63: error: 'MAGE_CFG_MAGE_AGE_0_REG_OFFSET' undeclared (first use in this function); did you mean 'MAGE_CFG_MAGE_AGE_0_4_REG_OFFSET'?
+../../ips/Mage-and-Rogue/sw/mage_cva6.h:48:66: error: 'MAGE_OUT_PEA_SEL_REG_OFFSET' undeclared (first use in this function); did you mean 'MAGE_OUT_PEA_SEL_0_REG_OFFSET'?
+../../ips/Mage-and-Rogue/sw/mage_cva6.h:48:66: error: 'MAGE_OUT_PEA_SEL_REG_OFFSET' undeclared (first use in this function); did you mean 'MAGE_OUT_PEA_SEL_0_REG_OFFSET'?
