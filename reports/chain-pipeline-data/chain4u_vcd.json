@@ -1,0 +1,451 @@
+{
+ "vcd": "verilator.vcd",
+ "fsm_signal": [
+  "TOP.ariane_testharness.i_mage_axi_wrapper.mage_wrapper_inst.mage_top_inst.fsm_inst.state"
+ ],
+ "cycle_signal": [
+  "TOP.ariane_testharness.i_ariane.i_cva6.csr_regfile_i.cycle_q"
+ ],
+ "episodes": [
+  {
+   "t_exec": 753239,
+   "mcycle_exec": 376606,
+   "t_done": 753391,
+   "mcycle_done": 376682,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 754371,
+   "mcycle_exec": 377172,
+   "t_done": 754523,
+   "mcycle_done": 377248,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 755493,
+   "mcycle_exec": 377733,
+   "t_done": 755645,
+   "mcycle_done": 377809,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 756615,
+   "mcycle_exec": 378294,
+   "t_done": 756767,
+   "mcycle_done": 378370,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 757727,
+   "mcycle_exec": 378850,
+   "t_done": 757879,
+   "mcycle_done": 378926,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 758845,
+   "mcycle_exec": 379409,
+   "t_done": 758997,
+   "mcycle_done": 379485,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 760023,
+   "mcycle_exec": 379998,
+   "t_done": 760175,
+   "mcycle_done": 380074,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 760923,
+   "mcycle_exec": 380448,
+   "t_done": 761075,
+   "mcycle_done": 380524,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 761861,
+   "mcycle_exec": 380917,
+   "t_done": 762013,
+   "mcycle_done": 380993,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 762977,
+   "mcycle_exec": 381475,
+   "t_done": 763129,
+   "mcycle_done": 381551,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 764093,
+   "mcycle_exec": 382033,
+   "t_done": 764245,
+   "mcycle_done": 382109,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 765219,
+   "mcycle_exec": 382596,
+   "t_done": 765371,
+   "mcycle_done": 382672,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 766331,
+   "mcycle_exec": 383152,
+   "t_done": 766483,
+   "mcycle_done": 383228,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 767451,
+   "mcycle_exec": 383712,
+   "t_done": 767603,
+   "mcycle_done": 383788,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 768635,
+   "mcycle_exec": 384304,
+   "t_done": 768787,
+   "mcycle_done": 384380,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 769543,
+   "mcycle_exec": 384758,
+   "t_done": 769695,
+   "mcycle_done": 384834,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 770479,
+   "mcycle_exec": 385226,
+   "t_done": 770631,
+   "mcycle_done": 385302,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 771607,
+   "mcycle_exec": 385790,
+   "t_done": 771759,
+   "mcycle_done": 385866,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 772741,
+   "mcycle_exec": 386357,
+   "t_done": 772893,
+   "mcycle_done": 386433,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 773865,
+   "mcycle_exec": 386919,
+   "t_done": 774017,
+   "mcycle_done": 386995,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 774991,
+   "mcycle_exec": 387482,
+   "t_done": 775143,
+   "mcycle_done": 387558,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 776119,
+   "mcycle_exec": 388046,
+   "t_done": 776271,
+   "mcycle_done": 388122,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 777315,
+   "mcycle_exec": 388644,
+   "t_done": 777467,
+   "mcycle_done": 388720,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 778229,
+   "mcycle_exec": 389101,
+   "t_done": 778381,
+   "mcycle_done": 389177,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 779159,
+   "mcycle_exec": 389566,
+   "t_done": 779311,
+   "mcycle_done": 389642,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 780287,
+   "mcycle_exec": 390130,
+   "t_done": 780439,
+   "mcycle_done": 390206,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 781415,
+   "mcycle_exec": 390694,
+   "t_done": 781567,
+   "mcycle_done": 390770,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 782543,
+   "mcycle_exec": 391258,
+   "t_done": 782695,
+   "mcycle_done": 391334,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 783671,
+   "mcycle_exec": 391822,
+   "t_done": 783823,
+   "mcycle_done": 391898,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 784799,
+   "mcycle_exec": 392386,
+   "t_done": 784951,
+   "mcycle_done": 392462,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 785991,
+   "mcycle_exec": 392982,
+   "t_done": 786143,
+   "mcycle_done": 393058,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 786893,
+   "mcycle_exec": 393433,
+   "t_done": 787045,
+   "mcycle_done": 393509,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 787823,
+   "mcycle_exec": 393898,
+   "t_done": 787975,
+   "mcycle_done": 393974,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 788951,
+   "mcycle_exec": 394462,
+   "t_done": 789103,
+   "mcycle_done": 394538,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 790075,
+   "mcycle_exec": 395024,
+   "t_done": 790227,
+   "mcycle_done": 395100,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 791205,
+   "mcycle_exec": 395589,
+   "t_done": 791357,
+   "mcycle_done": 395665,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 792331,
+   "mcycle_exec": 396152,
+   "t_done": 792483,
+   "mcycle_done": 396228,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 793453,
+   "mcycle_exec": 396713,
+   "t_done": 793605,
+   "mcycle_done": 396789,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 794613,
+   "mcycle_exec": 397293,
+   "t_done": 794765,
+   "mcycle_done": 397369,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 795491,
+   "mcycle_exec": 397732,
+   "t_done": 795643,
+   "mcycle_done": 397808,
+   "exec_cycles": 76,
+   "exec_cycles_mcycle": 76
+  },
+  {
+   "t_exec": 802213,
+   "mcycle_exec": 401093,
+   "t_done": 802493,
+   "mcycle_done": 401233,
+   "exec_cycles": 140,
+   "exec_cycles_mcycle": 140
+  },
+  {
+   "t_exec": 808759,
+   "mcycle_exec": 404366,
+   "t_done": 809039,
+   "mcycle_done": 404506,
+   "exec_cycles": 140,
+   "exec_cycles_mcycle": 140
+  },
+  {
+   "t_exec": 814191,
+   "mcycle_exec": 407082,
+   "t_done": 814471,
+   "mcycle_done": 407222,
+   "exec_cycles": 140,
+   "exec_cycles_mcycle": 140
+  },
+  {
+   "t_exec": 819637,
+   "mcycle_exec": 409805,
+   "t_done": 819917,
+   "mcycle_done": 409945,
+   "exec_cycles": 140,
+   "exec_cycles_mcycle": 140
+  },
+  {
+   "t_exec": 825083,
+   "mcycle_exec": 412528,
+   "t_done": 825363,
+   "mcycle_done": 412668,
+   "exec_cycles": 140,
+   "exec_cycles_mcycle": 140
+  },
+  {
+   "t_exec": 826973,
+   "mcycle_exec": 413473,
+   "t_done": 827123,
+   "mcycle_done": 413548,
+   "exec_cycles": 75,
+   "exec_cycles_mcycle": 75
+  },
+  {
+   "t_exec": 828627,
+   "mcycle_exec": 414300,
+   "t_done": 828781,
+   "mcycle_done": 414377,
+   "exec_cycles": 77,
+   "exec_cycles_mcycle": 77
+  },
+  {
+   "t_exec": 829549,
+   "mcycle_exec": 414761,
+   "t_done": 829703,
+   "mcycle_done": 414838,
+   "exec_cycles": 77,
+   "exec_cycles_mcycle": 77
+  },
+  {
+   "t_exec": 830765,
+   "mcycle_exec": 415369,
+   "t_done": 830919,
+   "mcycle_done": 415446,
+   "exec_cycles": 77,
+   "exec_cycles_mcycle": 77
+  },
+  {
+   "t_exec": 831917,
+   "mcycle_exec": 415945,
+   "t_done": 832071,
+   "mcycle_done": 416022,
+   "exec_cycles": 77,
+   "exec_cycles_mcycle": 77
+  },
+  {
+   "t_exec": 833057,
+   "mcycle_exec": 416515,
+   "t_done": 833211,
+   "mcycle_done": 416592,
+   "exec_cycles": 77,
+   "exec_cycles_mcycle": 77
+  },
+  {
+   "t_exec": 834205,
+   "mcycle_exec": 417089,
+   "t_done": 834359,
+   "mcycle_done": 417166,
+   "exec_cycles": 77,
+   "exec_cycles_mcycle": 77
+  },
+  {
+   "t_exec": 835355,
+   "mcycle_exec": 417664,
+   "t_done": 835509,
+   "mcycle_done": 417741,
+   "exec_cycles": 77,
+   "exec_cycles_mcycle": 77
+  },
+  {
+   "t_exec": 836489,
+   "mcycle_exec": 418231,
+   "t_done": 836643,
+   "mcycle_done": 418308,
+   "exec_cycles": 77,
+   "exec_cycles_mcycle": 77
+  },
+  {
+   "t_exec": 838369,
+   "mcycle_exec": 419171,
+   "t_done": 838649,
+   "mcycle_done": 419311,
+   "exec_cycles": 140,
+   "exec_cycles_mcycle": 140
+  }
+ ]
+}

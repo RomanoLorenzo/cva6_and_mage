@@ -1,0 +1,13 @@
+chain1u_dbg.o *** SUCCESS *** (tohost = 0) after 521499 cycles
+spm_copy.o *** SUCCESS *** (tohost = 0) after 150657 cycles
+chain2u_ii1.o *** SUCCESS *** (tohost = 0) after 405029 cycles
+chain4u_ii1_dbg.o *** SUCCESS *** (tohost = 0) after 539456 cycles
+chain1u_ii1.o *** SUCCESS *** (tohost = 0) after 399222 cycles
+chain2u.o *** SUCCESS *** (tohost = 0) after 408532 cycles
+chain4u_dbg.o *** SUCCESS *** (tohost = 0) after 540981 cycles
+chain4u_ii1.o *** SUCCESS *** (tohost = 0) after 423326 cycles
+chain2u_ii1_dbg.o *** SUCCESS *** (tohost = 0) after 521061 cycles
+chain4u.o *** SUCCESS *** (tohost = 0) after 424866 cycles
+chain2u_dbg.o *** SUCCESS *** (tohost = 0) after 524679 cycles
+chain1u_ii1_dbg.o *** SUCCESS *** (tohost = 0) after 514956 cycles
+chain1u.o *** SUCCESS *** (tohost = 0) after 405741 cycles

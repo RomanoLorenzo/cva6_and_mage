@@ -1,0 +1,3 @@
+[INFO] Mage configuration match: cfg_ntt_1u_3stream.hjson
+       Test file: verif/tests/custom/mage_tests/chain1u_ii1/chain1u_ii1.c
+       Attached : ips/Mage-and-Rogue/config/dae/cfg_ntt_1u_3stream.hjson

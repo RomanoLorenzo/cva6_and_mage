@@ -1,0 +1,44 @@
+[
+ {
+  "variant": "W_LOOP",
+  "cold": 1849,
+  "warm": 1816,
+  "errs": 0
+ },
+ {
+  "variant": "W_MEMCPY",
+  "cold": 1828,
+  "warm": 1804,
+  "errs": 0
+ },
+ {
+  "variant": "W_UNROLL",
+  "cold": 1844,
+  "warm": 1821,
+  "errs": 0
+ },
+ {
+  "variant": "R_LOOP",
+  "cold": 4151,
+  "warm": 4133,
+  "errs": 0
+ },
+ {
+  "variant": "R_MEMCPY",
+  "cold": 2928,
+  "warm": 2914,
+  "errs": 0
+ },
+ {
+  "variant": "R_UNROLL",
+  "cold": 3145,
+  "warm": 2995,
+  "errs": 0
+ },
+ {
+  "variant": "R_BATCH8",
+  "cold": 3025,
+  "warm": 2948,
+  "errs": 0
+ }
+]
