@@ -1,0 +1,4 @@
+`verilator_config
+// Waivers for the third-party Keccak core only (src/rtl of loosely-standalone).
+// The new RTL (obi_spm_arb.sv, keccak_spm_bridge.sv) is linted with -Wall unwaived.
+lint_off -file "*/core/src/rtl/*"
