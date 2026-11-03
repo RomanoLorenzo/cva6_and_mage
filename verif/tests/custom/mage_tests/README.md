@@ -16,6 +16,7 @@ This directory contains standalone bare-metal C test applications designed to ru
 | **`xor_cpu_test/`** | `cfg_ntt_1u_3stream.hjson` | Verification of transparent hardware XOR mapping during linear CPU read and write operations. |
 | **`xor1u/`, `xor2u/`, `xor4u/`** | `cfg_ntt_*u_3stream.hjson` | Conflict-free bank address generation and verification for 1, 2, and 4 parallel computing units. |
 | **`bank_conflict/`** | `cfg_ntt_1u_3stream.hjson` | Concurrent CPU access to the SpM during EXEC (bank collisions vs disjoint banks) on the verified U1 NTT. Build with `MAGESIM_OPT=-O2`. See `reports/bank-conflict.md`. |
+| **`shake_baseline/`** | none (CPU-only; tagged `cfg_ntt_1u_3stream.hjson`) | P0 software SHAKE baseline on CVA6: Keccak-f[1600] (32-bit lanes vs uint64_t), SHAKE128 3 blocks, SHAKE256 2+1 blocks, ML-KEM-style (q=3329) and ML-DSA-style (q=8380417) polynomial generation with the permutation / squeeze-copy / rejection-sampling split. Golden from Python hashlib (`gen_vectors.py`). Build with `MAGESIM_OPT=-O2` for the primary figure. See `reports/shake-baseline-plan.md`. |
 
 ---
 
