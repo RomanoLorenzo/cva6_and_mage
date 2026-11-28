@@ -513,7 +513,26 @@ endif
 	@grep -ni "mem 0x80000080 0x" $(LOGFILE)
 	@grep -ni "mem 0x80000084 0x" $(LOGFILE)
 
-# Syntax: make magesim TAR=<target file>.c
+# Optimization flag handling for magesim
+OPT ?= 0
+ifeq ($(OPT), 1)
+  OPT_LVL  := 1
+  OPT_FLAG := -O1
+else ifeq ($(OPT), 2)
+  OPT_LVL  := 2
+  OPT_FLAG := -O2
+else ifeq ($(OPT), 3)
+  OPT_LVL  := 3
+  OPT_FLAG := -O3
+else ifeq ($(OPT), 4)
+  OPT_LVL  := 4
+  OPT_FLAG := -O3 -funroll-loops
+else
+  OPT_LVL  := 0
+  OPT_FLAG := -O0
+endif
+
+# Syntax: make magesim TAR=<target file>.c [OPT=<0..4>]
 magesim:
 ifndef DV_SIMULATORS
 	$(error "DV_SIMULATORS is not set. Run 'source setup-env.sh' from root directory")
@@ -525,11 +544,12 @@ endif
 	@python3 cva6.py --target cv32a60x --iss=$(DV_SIMULATORS) --iss_yaml=cva6.yaml \
 		--c_tests ../tests/custom/mage_tests/$(TAR) \
 		--linker=../../config/gen_from_riscv_config/linker/link.ld \
-		--gcc_opts="-static -mcmodel=medany -fvisibility=hidden -nostdlib \
+		--gcc_opts="$(OPT_FLAG) -static -mcmodel=medany -fvisibility=hidden -nostdlib \
 		-nostartfiles -g ../tests/custom/common/syscalls.c \
 		../tests/custom/common/crt.S -lgcc \
 		-I../tests/custom/env -I../tests/custom/common \
 		-I../../ips/Mage-and-Rogue/sw ../../ips/Mage-and-Rogue/sw/mage.c"
+	@cp -f $(LOGFILE) $(SIM_OUT_DIR)$(basename $(notdir $(TAR)))_opt$(OPT_LVL).cv32a60x.log 2>/dev/null || true
 
 
 ###############################################################################

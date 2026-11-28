@@ -6,6 +6,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.patches import Rectangle, ConnectionPatch
 
 # Set MPLCONFIGDIR to /tmp to avoid permission errors
 os.environ["MPLCONFIGDIR"] = "/tmp/matplotlib_perf"
@@ -34,6 +35,7 @@ PHASE_NAMES = [
 
 TEST_ORDER = [
     "gold_ntt",
+    "gold_ntt_opt",
     "ntt1u",
     "ntt1u_raw",
     "ntt2u",
@@ -43,7 +45,8 @@ TEST_ORDER = [
 ]
 
 TEST_LABELS = {
-    "gold_ntt": "CVA6 (SW Gold)",
+    "gold_ntt": "CVA6 (SW Gold -O0)",
+    "gold_ntt_opt": "CVA6 (SW Gold Max)",
     "ntt1u": "Mage 1 CU (Func)",
     "ntt1u_raw": "Mage 1 CU (Raw)",
     "ntt2u": "Mage 2 CU (Func)",
@@ -131,9 +134,12 @@ def plot_stacked_chart(results, out_img):
     plt.rcParams['axes.edgecolor'] = '#CCCCCC'
     plt.rcParams['axes.linewidth'] = 0.8
     
-    fig, ax = plt.subplots(figsize=(19, 10), dpi=300)
+    # Create 2 vertically stacked subplots
+    fig, (ax_top, ax_bot) = plt.subplots(
+        2, 1, figsize=(19, 15), dpi=300,
+        gridspec_kw={'height_ratios': [1, 1.15], 'hspace': 0.25}
+    )
     
-    # 5 aggregated segments
     categories = [
         "Initial SpM Write",
         "Stage-Independent Cfg",
@@ -142,7 +148,6 @@ def plot_stacked_chart(results, out_img):
         "Final SpM Read"
     ]
     
-    # Color palette
     colors = [
         "#3498DB", # Soft Blue (SpM Write)
         "#E67E22", # Amber / Orange (Stage Indep)
@@ -151,127 +156,202 @@ def plot_stacked_chart(results, out_img):
         "#9B59B6", # Amethyst Purple (SpM Read)
     ]
     
-    gold_cycles = results["gold_ntt"]["total_cycles"]
-    gold_instr  = results["gold_ntt"]["total_instr"]
+    gold_cycles_o0 = results["gold_ntt"]["total_cycles"]
+    gold_instr_o0  = results["gold_ntt"]["total_instr"]
+    gold_cycles_max = results["gold_ntt_opt"]["total_cycles"] if "gold_ntt_opt" in results else gold_cycles_o0
+    gold_instr_max  = results["gold_ntt_opt"]["total_instr"] if "gold_ntt_opt" in results else gold_instr_o0
 
-    n_tests = len(TEST_ORDER)
-    group_width = 2.4
-    bar_width = 0.85
-    spacing = 0.12
-    
-    x_centers = np.arange(n_tests) * group_width
-    
-    for idx, test in enumerate(TEST_ORDER):
-        res = results[test]
-        xc = x_centers[idx]
-        x_cyc = xc - (bar_width / 2.0 + spacing / 2.0)
-        x_ins = xc + (bar_width / 2.0 + spacing / 2.0)
+    # Helper function to draw stacked bars on a given axis
+    def draw_bars(ax, test_list, y_max, text_thresh_cyc, text_thresh_ins, top_offset, badge_offset, show_legend=False, show_dual_speedup=False):
+        n_tests = len(test_list)
+        group_width = 2.4
+        bar_width = 0.85
+        spacing = 0.12
+        x_centers = np.arange(n_tests) * group_width
         
-        # Deconstruct into 5 components
-        if test == "gold_ntt":
-            cyc_segments = [0, 0, 0, res["total_cycles"], 0]
-            ins_segments = [0, 0, 0, res["total_instr"], 0]
-        else:
-            c = res["cycles"]
-            i = res["instr"]
-            # 0: SpM Write (p=0)
-            # 1: Cfg Indep (p=1)
-            # 2: Cfg Stages 0-7 (p=2, 4, 6, 8, 10, 12, 14, 16)
-            # 3: Exec Stages 0-7 (p=3, 5, 7, 9, 11, 13, 15, 17)
-            # 4: SpM Read (p=18)
-            cfg_dep_cyc = sum(c[p] for p in [2, 4, 6, 8, 10, 12, 14, 16])
-            exec_cyc    = sum(c[p] for p in [3, 5, 7, 9, 11, 13, 15, 17])
-            cfg_dep_ins = sum(i[p] for p in [2, 4, 6, 8, 10, 12, 14, 16])
-            exec_ins    = sum(i[p] for p in [3, 5, 7, 9, 11, 13, 15, 17])
+        for idx, test in enumerate(test_list):
+            res = results[test]
+            xc = x_centers[idx]
+            x_cyc = xc - (bar_width / 2.0 + spacing / 2.0)
+            x_ins = xc + (bar_width / 2.0 + spacing / 2.0)
             
-            cyc_segments = [c[0], c[1], cfg_dep_cyc, exec_cyc, c[18]]
-            ins_segments = [i[0], i[1], cfg_dep_ins, exec_ins, i[18]]
-        
-        # Plot Cycles Bar
-        bottom_cyc = 0
-        for seg_idx, val in enumerate(cyc_segments):
-            if val > 0:
-                bar = ax.bar(x_cyc, val, bar_width, bottom=bottom_cyc, color=colors[seg_idx],
-                             edgecolor='white', linewidth=0.7,
-                             label=categories[seg_idx] if idx == 1 else "")
-                # Annotate segment if tall enough
-                if val >= 2500:
-                    y_pos = bottom_cyc + val / 2.0
-                    ax.text(x_cyc, y_pos, f"{val:,}", ha='center', va='center',
-                            color='white', fontsize=7.5, fontweight='bold',
-                            bbox=dict(boxstyle='round,pad=0.15', facecolor='black', alpha=0.35, lw=0))
-                bottom_cyc += val
+            if test in ["gold_ntt", "gold_ntt_opt"]:
+                cyc_segments = [0, 0, 0, res["total_cycles"], 0]
+                ins_segments = [0, 0, 0, res["total_instr"], 0]
+            else:
+                c = res["cycles"]
+                i = res["instr"]
+                cfg_dep_cyc = sum(c[p] for p in [2, 4, 6, 8, 10, 12, 14, 16])
+                exec_cyc    = sum(c[p] for p in [3, 5, 7, 9, 11, 13, 15, 17])
+                cfg_dep_ins = sum(i[p] for p in [2, 4, 6, 8, 10, 12, 14, 16])
+                exec_ins    = sum(i[p] for p in [3, 5, 7, 9, 11, 13, 15, 17])
                 
-        # Total on top of Cycles Bar
-        ax.text(x_cyc, bottom_cyc + 2000, f"{res['total_cycles']:,}\n(Cycles)",
-                ha='center', va='bottom', fontsize=8, fontweight='bold', color='#1A252F')
-        
-        # Plot Instructions Bar
-        bottom_ins = 0
-        for seg_idx, val in enumerate(ins_segments):
-            if val > 0:
-                bar = ax.bar(x_ins, val, bar_width, bottom=bottom_ins, color=colors[seg_idx],
-                             edgecolor='white', linewidth=0.7, alpha=0.85)
-                # Annotate segment if tall enough
-                if val >= 2000:
-                    y_pos = bottom_ins + val / 2.0
-                    ax.text(x_ins, y_pos, f"{val:,}", ha='center', va='center',
-                            color='white', fontsize=7.5, fontweight='bold',
-                            bbox=dict(boxstyle='round,pad=0.15', facecolor='black', alpha=0.35, lw=0))
-                bottom_ins += val
-                
-        # Total on top of Instructions Bar
-        ax.text(x_ins, bottom_ins + 2000, f"{res['total_instr']:,}\n(Instr)",
-                ha='center', va='bottom', fontsize=8, fontweight='bold', color='#2C3E50')
-        
-        # Speedup Badge above the pair
-        sp_cyc = gold_cycles / res['total_cycles'] if res['total_cycles'] > 0 else 0
-        sp_ins = gold_instr  / res['total_instr']  if res['total_instr']  > 0 else 0
-        max_h = max(bottom_cyc, bottom_ins)
-        
-        if test == "gold_ntt":
-            badge_text = "Baseline\n1.00x"
-            badge_col = '#7F8C8D'
-        else:
-            badge_text = f"Speedup: {sp_cyc:.2f}x (cyc)\nReduct: {sp_ins:.2f}x (ins)"
-            badge_col = '#16A085' if "raw" in test else '#2980B9'
+                cyc_segments = [c[0], c[1], cfg_dep_cyc, exec_cyc, c[18]]
+                ins_segments = [i[0], i[1], cfg_dep_ins, exec_ins, i[18]]
             
-        ax.text(xc, max_h + 14000, badge_text, ha='center', va='bottom',
-                fontsize=8.5, fontweight='bold', color=badge_col,
-                bbox=dict(boxstyle='round,pad=0.35', facecolor='white', edgecolor=badge_col, lw=1.5, alpha=0.95))
+            # Plot Cycles Bar
+            bottom_cyc = 0
+            for seg_idx, val in enumerate(cyc_segments):
+                if val > 0:
+                    ax.bar(x_cyc, val, bar_width, bottom=bottom_cyc, color=colors[seg_idx],
+                           edgecolor='white', linewidth=0.7,
+                           label=categories[seg_idx] if (show_legend and idx == 2) else "")
+                    if val >= text_thresh_cyc:
+                        y_pos = bottom_cyc + val / 2.0
+                        ax.text(x_cyc, y_pos, f"{val:,}", ha='center', va='center',
+                                color='white', fontsize=7.5, fontweight='bold',
+                                bbox=dict(boxstyle='round,pad=0.15', facecolor='black', alpha=0.35, lw=0))
+                    bottom_cyc += val
+                    
+            ax.text(x_cyc, bottom_cyc + top_offset, f"{res['total_cycles']:,}\n(Cycles)",
+                    ha='center', va='bottom', fontsize=8, fontweight='bold', color='#1A252F')
+            
+            # Plot Instructions Bar
+            bottom_ins = 0
+            for seg_idx, val in enumerate(ins_segments):
+                if val > 0:
+                    ax.bar(x_ins, val, bar_width, bottom=bottom_ins, color=colors[seg_idx],
+                           edgecolor='white', linewidth=0.7, alpha=0.85)
+                    if val >= text_thresh_ins:
+                        y_pos = bottom_ins + val / 2.0
+                        ax.text(x_ins, y_pos, f"{val:,}", ha='center', va='center',
+                                color='white', fontsize=7.5, fontweight='bold',
+                                bbox=dict(boxstyle='round,pad=0.15', facecolor='black', alpha=0.35, lw=0))
+                    bottom_ins += val
+                    
+            ax.text(x_ins, bottom_ins + top_offset, f"{res['total_instr']:,}\n(Instr)",
+                    ha='center', va='bottom', fontsize=8, fontweight='bold', color='#2C3E50')
+            
+            # Speedup Badge
+            sp_cyc_o0 = gold_cycles_o0 / res['total_cycles'] if res['total_cycles'] > 0 else 0
+            sp_ins_o0 = gold_instr_o0  / res['total_instr']  if res['total_instr']  > 0 else 0
+            sp_cyc_max = gold_cycles_max / res['total_cycles'] if res['total_cycles'] > 0 else 0
+            sp_ins_max = gold_instr_max  / res['total_instr']  if res['total_instr']  > 0 else 0
+            max_h = max(bottom_cyc, bottom_ins)
+            
+            if test == "gold_ntt":
+                badge_text = "Baseline (-O0)\n1.00x"
+                badge_col = '#7F8C8D'
+            elif test == "gold_ntt_opt":
+                badge_text = f"SW Max Opt\n{sp_cyc_o0:.2f}x (cyc)"
+                badge_col = '#D35400'
+            else:
+                if show_dual_speedup:
+                    badge_text = f"{sp_cyc_o0:.2f}x (vs -O0)\n{sp_cyc_max:.2f}x (vs Max)"
+                else:
+                    badge_text = f"Spd: {sp_cyc_o0:.2f}x (O0) | {sp_cyc_max:.2f}x (Max)\nRed: {sp_ins_o0:.2f}x (O0) | {sp_ins_max:.2f}x (Max)"
+                badge_col = '#16A085' if "raw" in test else '#2980B9'
+                
+            ax.text(xc, max_h + badge_offset, badge_text, ha='center', va='bottom',
+                    fontsize=8.0, fontweight='bold', color=badge_col,
+                    bbox=dict(boxstyle='round,pad=0.35', facecolor='white', edgecolor=badge_col, lw=1.5, alpha=0.95))
 
-    ax.set_xticks(x_centers)
-    ax.set_xticklabels([TEST_LABELS[t] for t in TEST_ORDER], fontsize=10.5, fontweight='bold')
-    ax.set_ylabel("Count (Decimal Units)", fontsize=12, fontweight='bold', labelpad=10)
-    ax.set_title("Forward NTT Performance Profiling: CVA6 Baseline vs. Mage CGRA (1, 2, 4 Computing Units)\nClock Cycles (mcycle) & Retired Instructions (minstret) Across 7 Test Configurations",
-                 fontsize=14, fontweight='bold', pad=25)
-    
-    ax.set_ylim(0, 225000)
-    ax.grid(axis='y', linestyle='--', alpha=0.4)
-    
-    # Custom Legend
-    handles, labels = ax.get_legend_handles_labels()
-    # Deduplicate legend
+        ax.set_xticks(x_centers)
+        ax.set_xticklabels([TEST_LABELS[t] for t in test_list], fontsize=10.0, fontweight='bold')
+        ax.set_ylabel("Count (Decimal Units)", fontsize=11, fontweight='bold', labelpad=10)
+        ax.set_ylim(0, y_max)
+        ax.grid(axis='y', linestyle='--', alpha=0.4)
+        return x_centers, group_width
+
+    # 1. TOP SUBPLOT: Full overview (Baselines + Mage configurations)
+    x_top, gw = draw_bars(
+        ax_top, TEST_ORDER, y_max=228000,
+        text_thresh_cyc=2500, text_thresh_ins=2000,
+        top_offset=2200, badge_offset=21500, show_legend=True, show_dual_speedup=True
+    )
+    ax_top.set_title(
+        "Forward NTT Performance Profiling: CVA6 Baselines (-O0 and Max Opt) vs. Mage CGRA (1, 2, 4 Computing Units)\n"
+        "Clock Cycles (mcycle) & Retired Instructions (minstret) Across 8 Test Configurations",
+        fontsize=14, fontweight='bold', pad=20
+    )
+    handles, labels = ax_top.get_legend_handles_labels()
     by_label = dict(zip(labels, handles))
-    ax.legend(by_label.values(), by_label.keys(), loc='upper right', fontsize=9.5, framealpha=0.95)
-    
-    plt.tight_layout()
-    os.makedirs(os.path.dirname(out_img), exist_ok=True)
-    plt.savefig(out_img, dpi=300)
+    ax_top.legend(by_label.values(), by_label.keys(), loc='upper right', fontsize=9.5, framealpha=0.95)
+
+    # 2. BOTTOM SUBPLOT: Zoomed view on Mage CGRA configurations (excluding gold baselines)
+    mage_tests = [t for t in TEST_ORDER if t not in ["gold_ntt", "gold_ntt_opt"]]
+    draw_bars(
+        ax_bot, mage_tests, y_max=56000,
+        text_thresh_cyc=900, text_thresh_ins=800,
+        top_offset=600, badge_offset=4500, show_legend=False, show_dual_speedup=False
+    )
+    ax_bot.set_title(
+        "Zoomed View: Mage CGRA Configurations Breakdown (Excluding CVA6 Baselines)",
+        fontsize=12, fontweight='bold', pad=12, color='#1A252F'
+    )
+
+    # 3. ZOOM VISUAL INDICATORS (Dashed bounding box + Connector lines)
+    zoom_x_start = x_top[2] - gw * 0.48
+    zoom_x_end   = x_top[-1] + gw * 0.48
+    zoom_y_max   = 82000
+
+    # Shaded dashed rectangle on top plot around Mage bars and their badges
+    rect = Rectangle(
+        (zoom_x_start, 0), zoom_x_end - zoom_x_start, zoom_y_max,
+        linewidth=1.5, edgecolor='#5D6D7E', facecolor='#EBF5FB', alpha=0.25, linestyle='--', zorder=0
+    )
+    ax_top.add_patch(rect)
+    rect_border = Rectangle(
+        (zoom_x_start, 0), zoom_x_end - zoom_x_start, zoom_y_max,
+        linewidth=1.5, edgecolor='#5D6D7E', facecolor='none', linestyle='--', zorder=5
+    )
+    ax_top.add_patch(rect_border)
+
+    # Dashed connector lines linking the top zoom box to the top corners of the bottom plot
+    con_left = ConnectionPatch(
+        xyA=(zoom_x_start, 0), coordsA=ax_top.transData,
+        xyB=(0, 1), coordsB=ax_bot.transAxes,
+        color='#5D6D7E', linestyle='--', linewidth=1.3
+    )
+    con_right = ConnectionPatch(
+        xyA=(zoom_x_end, 0), coordsA=ax_top.transData,
+        xyB=(1, 1), coordsB=ax_bot.transAxes,
+        color='#5D6D7E', linestyle='--', linewidth=1.3
+    )
+    fig.add_artist(con_left)
+    fig.add_artist(con_right)
+
+    # Highlight bottom subplot spines to visually match the zoom box
+    for spine in ax_bot.spines.values():
+        spine.set_edgecolor('#5D6D7E')
+        spine.set_linewidth(1.3)
+
+    # Save figure (handles cases where out_img has no parent directory)
+    out_dir = os.path.dirname(out_img)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
+    plt.savefig(out_img, dpi=300, bbox_inches='tight')
     plt.close()
-    print(f"\n[SUCCESS] Generated stacked column chart: {out_img}")
+    print(f"\n[SUCCESS] Generated stacked column chart with zoom: {out_img}")
 
 def main():
-    sim_dir = sys.argv[1] if len(sys.argv) > 1 else "verif/sim/out_2026-10-27/veri-testharness_sim"
-    out_img = sys.argv[2] if len(sys.argv) > 2 else "./results"
+    sim_dir = sys.argv[1] if len(sys.argv) > 1 else "verif/sim/out_2026-11-24/veri-testharness_sim"
+    out_img = sys.argv[2] if len(sys.argv) > 2 else "ips/VLSILAB_2026_Intern/docs/images/NTT_results.png"
 
     results = {}
     for test in TEST_ORDER:
         log_file = os.path.join(sim_dir, f"{test}.cv32a60x.log")
+        if test == "gold_ntt":
+            for cand in ["gold_ntt_opt0.cv32a60x.log", "gold_ntt.cv32a60x.log"]:
+                p = os.path.join(sim_dir, cand)
+                if os.path.exists(p):
+                    log_file = p
+                    break
+        elif test == "gold_ntt_opt":
+            for cand in ["gold_ntt_opt4.cv32a60x.log", "gold_ntt_opt.cv32a60x.log"]:
+                p = os.path.join(sim_dir, cand)
+                if os.path.exists(p):
+                    log_file = p
+                    break
+        elif not os.path.exists(log_file):
+            alt = os.path.join(sim_dir, f"{test}_opt0.cv32a60x.log")
+            if os.path.exists(alt):
+                log_file = alt
+
         data = parse_log_file(log_file)
         if data:
             results[test] = data
-            print(f"Loaded {test}: Total Cycles = {data['total_cycles']}, Total Instr = {data['total_instr']}, Errors = {data.get('errors')}")
+            print(f"Loaded {test} ({os.path.basename(log_file)}): Total Cycles = {data['total_cycles']}, Total Instr = {data['total_instr']}, Errors = {data.get('errors')}")
         else:
             print(f"Missing {test}")
 
@@ -303,13 +383,22 @@ def main():
     print(total_row)
 
     if "gold_ntt" in results and results["gold_ntt"]["total_cycles"] > 0:
-        gold_cyc = results["gold_ntt"]["total_cycles"]
-        sp_row = f"{'SPEEDUP (vs Gold)':<24}"
+        gold_cyc_o0 = results["gold_ntt"]["total_cycles"]
+        sp_row = f"{'SPEEDUP (vs Gold -O0)':<24}"
         for t in TEST_ORDER:
             if t in results:
-                sp = gold_cyc / results[t]["total_cycles"] if results[t]["total_cycles"] > 0 else 0
+                sp = gold_cyc_o0 / results[t]["total_cycles"] if results[t]["total_cycles"] > 0 else 0
                 sp_row += f"{sp:>14.2f}x"
         print(sp_row)
+
+    if "gold_ntt_opt" in results and results["gold_ntt_opt"]["total_cycles"] > 0:
+        gold_cyc_max = results["gold_ntt_opt"]["total_cycles"]
+        sp_row_max = f"{'SPEEDUP (vs Gold Max)':<24}"
+        for t in TEST_ORDER:
+            if t in results:
+                sp = gold_cyc_max / results[t]["total_cycles"] if results[t]["total_cycles"] > 0 else 0
+                sp_row_max += f"{sp:>14.2f}x"
+        print(sp_row_max)
 
     print("\n--- RETIRED INSTRUCTIONS ---")
     for p in range(19):
@@ -327,13 +416,22 @@ def main():
     print(total_row_i)
 
     if "gold_ntt" in results and results["gold_ntt"]["total_instr"] > 0:
-        gold_ins = results["gold_ntt"]["total_instr"]
-        sp_row_i = f"{'INSTRUCTION REDUCTION':<24}"
+        gold_ins_o0 = results["gold_ntt"]["total_instr"]
+        sp_row_i = f"{'INSTR RED (vs -O0)':<24}"
         for t in TEST_ORDER:
             if t in results:
-                sp = gold_ins / results[t]["total_instr"] if results[t]["total_instr"] > 0 else 0
+                sp = gold_ins_o0 / results[t]["total_instr"] if results[t]["total_instr"] > 0 else 0
                 sp_row_i += f"{sp:>14.2f}x"
         print(sp_row_i)
+
+    if "gold_ntt_opt" in results and results["gold_ntt_opt"]["total_instr"] > 0:
+        gold_ins_max = results["gold_ntt_opt"]["total_instr"]
+        sp_row_i_max = f"{'INSTR RED (vs Max)':<24}"
+        for t in TEST_ORDER:
+            if t in results:
+                sp = gold_ins_max / results[t]["total_instr"] if results[t]["total_instr"] > 0 else 0
+                sp_row_i_max += f"{sp:>14.2f}x"
+        print(sp_row_i_max)
 
     plot_stacked_chart(results, out_img)
 
