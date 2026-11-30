@@ -487,9 +487,6 @@ void configureStageIndependentRegs(void) {
   REG_ILB_HWL = 0x00000000U;
   REG_INC_HWL = 0x01010101U;
 
-  for (int i = 0; i < 5; i++) {
-    REG_STRIDE_MODE(i) = 0x00000000U;
-  }
   REG_ACC_HWLP_SEL_0 = 0x00000000U;
   REG_LOAD_AGE_SEL(0) = 0x00000044U;
   REG_PEA_DMEM_SEL(0) = 0x00000044U;
