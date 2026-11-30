@@ -201,4 +201,6 @@ python3 mage-detach
 
 ### Preliminary results
 
-Mage's performance running NTT algorithm: ![docs/Mage/results.png](docs/Mage/results.png "Mage's performance running NTT algorithm")
+Mage's performance running NTT algorithm: ![docs/Mage/NTT_results.png](docs/Mage/NTT_results.png "Mage's performance running NTT algorithm")
+
+Mage's performance running NTT algorithm with `memcpy`: ![docs/Mage/NTT_results_memcpy.png](docs/Mage/NTT_results_memcpy.png "Mage's performance running NTT algorithm with `memcpy`")

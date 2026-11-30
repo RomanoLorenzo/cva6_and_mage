@@ -414,7 +414,7 @@ vcs-testharness:
 	grep $(isspostrun_opts) ./trace_rvfi_hart_00.dasm
 
 veri-testharness:
-	make -C $(path_var) verilate verilator="verilator --no-timing" target=$(target) defines=$(subst +define+,,$(isscomp_opts))
+	make -C $(path_var) verilate verilator="verilator --no-timing" target=$(target) defines=$(subst +define+,,$(isscomp_opts)) OPT=
 	$(path_var)/work-ver/Variane_testharness $(if $(TRACE_COMPACT), -f verilator.fst) $(if $(TRACE_FAST), -v verilator.vcd) $(elf) $(issrun_opts) \
 	  $(COMMON_PLUS_ARGS)
 	# If present, move default waveform files to log directory.
@@ -453,7 +453,7 @@ SIM_OUT_DIR := ./out_$(DATE)/veri-testharness_sim/
 
 LOGFILE = $(SIM_OUT_DIR)$(basename $(notdir $(TAR))).cv32a60x.log
 
-.PHONY: magesim-bank_transfer magesim
+.PHONY: magesim-bank_transfer magesim magesim-all
 
 magesim-bank_transfer: TAR ?= bank_transfer/bank_transfer.c
 magesim-bank_transfer:
@@ -551,6 +551,15 @@ endif
 		-I../../ips/Mage-and-Rogue/sw ../../ips/Mage-and-Rogue/sw/mage.c"
 	@cp -f $(LOGFILE) $(SIM_OUT_DIR)$(basename $(notdir $(TAR)))_opt$(OPT_LVL).cv32a60x.log 2>/dev/null || true
 
+JSON_CFG ?= ../../scripts/plot_perf.json
+
+# Syntax: make magesim-all [JSON_CFG=<path_to_json>]
+magesim-all:
+ifndef DV_SIMULATORS
+	$(error "DV_SIMULATORS is not set. Run 'source setup-env.sh' from root directory")
+endif
+	@python3 ../../scripts/run_magesim_all.py --config $(JSON_CFG) --sim-out-dir $(abspath $(SIM_OUT_DIR))
+
 
 ###############################################################################
 # Common targets and rules
@@ -570,8 +579,9 @@ help:
 	@echo "   make vcs_uvm_comp    : Compiles with VCS"
 	@echo "   make vcs_uvm_run     : Runs with VCS"
 	@echo "Mage targets:"
-	@echo "   make magesim TAR=<target.c>  : Runs standalone Mage simulation"
-	@echo "   make magesim-bank_transfer   : Runs bank_transfer simulation and dumps results"
+	@echo "   make magesim TAR=<target.c> OPT=<num> : Runs standalone Mage simulation"
+	@echo "   make magesim-all                      : Runs all tests in plot_perf.json and plots results"
+	@echo "   make magesim-bank_transfer            : Runs bank_transfer simulation and dumps results"
 	@echo "Clean-up targets:"
 	@echo "   make clean_all   : Deletes ALL generated files"
 	@echo "Support for other simulators on the ToDo list..."

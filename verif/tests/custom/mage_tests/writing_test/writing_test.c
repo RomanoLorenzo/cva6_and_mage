@@ -10,7 +10,9 @@
 #define CLK 0
 #endif
 
-uint32_t vec[N] = {
+volatile int32_t *memcpy32 (int32_t *dest, const int32_t *src, size_t len);
+
+volatile uint32_t vec[N] = {
   0x00000000, 0x11111111, 0x22222222, 0x33333333, 
   0x44444444, 0x55555555, 0x66666666, 0x77777777,
   0x88888888, 0x99999999, 0xaaaaaaaa, 0xbbbbbbbb,
@@ -59,6 +61,8 @@ int main () {
   *((volatile uint32_t *)(0x8000003CUL)) = 0xffffffff;
 #elif CLK == 24
   memcpy(DRAM_BASE, vec, N * sizeof(vec));
+#elif CLK == 0
+  memcpy32(DRAM_BASE, vec, N);
 #else
 
   asm volatile (
@@ -117,4 +121,30 @@ int main () {
 #endif
 
   return 0;
+}
+
+/**
+ * @brief Copies an array of 32-bit integers from source to destination.
+ *
+ * Copies `len` elements of type `int32_t` from `src` to `dest`.
+ *
+ * @param dest Pointer to the destination array.
+ * @param src  Pointer to the source array.
+ * @param len  Number of 32-bit elements to copy.
+ *
+ * @return Pointer to the destination array (`dest`).
+ *
+ * @note Unlike standard `memcpy`, `len` is expressed in elements
+ *       (32-bit integers), not in bytes.
+ * @note The source and destination memory regions must not overlap.
+ */
+volatile int32_t *memcpy32 (int32_t *dest, const int32_t *src, size_t len){
+  int32_t *d = dest;
+  const int32_t *s = src;
+
+  while (len--) {
+    *d++ = *s++;
+  }
+
+  return dest;
 }

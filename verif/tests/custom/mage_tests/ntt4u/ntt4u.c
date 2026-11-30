@@ -126,6 +126,7 @@ void clearPongBanks(void);
 uint32_t compareOutputs(const int32_t *hw, const int32_t *gold, uint32_t len);
 void configureStageIndependentRegs(void);
 void configureStage(uint32_t stage);
+uint32_t *memcpy_u32 (uint32_t *dest, const uint32_t *src, size_t len);
 
 static int32_t vec_in[N];
 static int32_t gold_out[N];
@@ -155,9 +156,7 @@ int main(void) {
   // Phase 1: Initial SpM sample write by the CPU
   volatile uint32_t *spm_ping = (volatile uint32_t *)MAGE_DATA_BASE;
   PERF_START();
-  for (uint32_t a = 0; a < N; a++) {
-    spm_ping[a] = (uint32_t)vec_in[a];
-  }
+  memcpy_u32(spm_ping, vec_in, N);
   asm volatile("fence w, w" ::: "memory");
   PERF_STOP(PHASE_INIT_SPM_WRITE);
 
@@ -273,9 +272,7 @@ int main(void) {
 
   // Phase 19: Final SpM sample readback by the CPU
   PERF_START();
-  for (uint32_t a = 0; a < N; a++) {
-    hw_out[a] = (int32_t)spm_ping[a];
-  }
+  memcpy_u32(hw_out, spm_ping, N);
   asm volatile("fence r, r" ::: "memory");
   PERF_STOP(PHASE_FINAL_SPM_READ);
 
@@ -503,4 +500,29 @@ void configureStage(uint32_t stage) {
   }
 
   asm volatile("fence w, w" ::: "memory");
+}
+
+/**
+ * @brief Copies an array of 32-bit unsigned integers from source to destination.
+ *
+ * Copies @p len elements of type uint32_t from the source array to the
+ * destination array.
+ *
+ * @param[out] dest Pointer to the destination array.
+ * @param[in]  src  Pointer to the source array.
+ * @param[in]  len  Number of uint32_t elements to copy.
+ *
+ * @return Pointer to the destination array.
+ *
+ * @note The source and destination memory regions must not overlap.
+ * @note Both pointers must be suitably aligned for uint32_t access.
+ */
+uint32_t *memcpy_u32 (uint32_t *dest, const uint32_t *src, size_t len) {
+  uint32_t *d = dest;
+  const uint32_t *s = src;
+
+  while (len--)
+    *d++ = *s++;
+  
+  return dest;
 }
