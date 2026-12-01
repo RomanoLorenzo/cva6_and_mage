@@ -58,3 +58,4 @@
 [submodule "ips/Mage-and-Rogue"]
 	path = ips/Mage-and-Rogue
 	url = https://github.com/RomanoLorenzo/Mage-and-Rogue.git
+	branch = mage_axi
