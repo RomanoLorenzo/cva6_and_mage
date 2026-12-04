@@ -69,11 +69,19 @@ fi
 export SPIKE_PATH="$SPIKE_INSTALL_DIR/bin"
 
 # -----------------------------------------------------------------------------
-# 4.1 EDA & Build Tools (Verible, Bender, GTKWave)
+# 4.1 EDA & Build Tools (Verible, Bender, GTKWave, Yosys/OSS-CAD, OpenSTA)
 # -----------------------------------------------------------------------------
 export VERIBLE_INSTALL_DIR="${VERIBLE_INSTALL_DIR:-$ROOT_PROJECT/tools/verible}"
 export BENDER_INSTALL_DIR="${BENDER_INSTALL_DIR:-$ROOT_PROJECT/tools/bender}"
 export GTKWAVE_INSTALL_DIR="${GTKWAVE_INSTALL_DIR:-$ROOT_PROJECT/tools/gtkwave}"
+export OSS_CAD_SUITE_DIR="${OSS_CAD_SUITE_DIR:-$ROOT_PROJECT/tools/oss-cad-suite}"
+export OPENSTA_INSTALL_DIR="${OPENSTA_INSTALL_DIR:-$ROOT_PROJECT/tools/opensta}"
+export CUDD_INSTALL_DIR="${CUDD_INSTALL_DIR:-$ROOT_PROJECT/tools/cudd-install}"
+export PDK_NANGATE45_LIB="${PDK_NANGATE45_LIB:-$ROOT_PROJECT/tools/OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib}"
+
+if [ -d "$CUDD_INSTALL_DIR/lib" ]; then
+    export LD_LIBRARY_PATH="$CUDD_INSTALL_DIR/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+fi
 
 # -----------------------------------------------------------------------------
 # 5. Python Virtual Environment
@@ -90,7 +98,7 @@ fi
 # -----------------------------------------------------------------------------
 # 6. System PATH Consolidation
 # -----------------------------------------------------------------------------
-export PATH="$VERILATOR_INSTALL_DIR/bin:$SPIKE_PATH:$RISCV/bin:$VERIBLE_INSTALL_DIR/bin:$BENDER_INSTALL_DIR/bin:$GTKWAVE_INSTALL_DIR/bin:$PATH"
+export PATH="$VERILATOR_INSTALL_DIR/bin:$SPIKE_PATH:$RISCV/bin:$VERIBLE_INSTALL_DIR/bin:$BENDER_INSTALL_DIR/bin:$GTKWAVE_INSTALL_DIR/bin:$OSS_CAD_SUITE_DIR/bin:$OPENSTA_INSTALL_DIR/bin:$PATH"
 
 export CVA6_REPO_DIR="/home/lorenzo_administrator/VLSILAB_Intern/projects/cva6_and_mage"
 
@@ -106,6 +114,8 @@ echo "  [INFO] Spike         : $(which spike 2>/dev/null || echo 'NOT FOUND')"
 echo "  [INFO] Verible       : $(which verible-verilog-format 2>/dev/null || echo 'NOT FOUND')"
 echo "  [INFO] Bender        : $(which bender 2>/dev/null || echo 'NOT FOUND')"
 echo "  [INFO] GTKWave       : $(which gtkwave 2>/dev/null || echo 'NOT FOUND')"
+echo "  [INFO] Yosys         : $(which yosys 2>/dev/null || echo 'NOT FOUND')"
+echo "  [INFO] OpenSTA       : $(which sta 2>/dev/null || echo 'NOT FOUND')"
 echo "  [INFO] Prefix        : ${CV_SW_PREFIX:-not detected}"
 echo "  [INFO] ROOT_PROJECT  : $ROOT_PROJECT"
 echo "  [INFO] RISCV         : $RISCV"

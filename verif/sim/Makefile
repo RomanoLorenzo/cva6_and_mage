@@ -560,6 +560,50 @@ ifndef DV_SIMULATORS
 endif
 	@python3 ../../scripts/run_magesim_all.py --config $(JSON_CFG) --sim-out-dir $(abspath $(SIM_OUT_DIR))
 
+###############################################################################
+# Synthesis & STA (Area / Fmax) targets
+###############################################################################
+SCOPE         ?= mage
+TOP           ?=
+CLK_PORT      ?= clk_i
+CLK_PERIOD    ?= 1.0
+HIER          ?= 0
+BLACKBOX_SRAM ?= 1
+SYNTH_OPT     ?= min
+LIB           ?= $(PDK_NANGATE45_LIB)
+FLIST         ?=
+
+SYNTH_ARGS = --scope $(SCOPE) --clk-port $(CLK_PORT) --clk-period $(CLK_PERIOD) \
+             --hier $(HIER) --blackbox-sram $(BLACKBOX_SRAM) --synth-opt $(SYNTH_OPT) --target $(target)
+ifneq ($(TOP),)
+  SYNTH_ARGS += --top $(TOP)
+endif
+ifneq ($(LIB),)
+  SYNTH_ARGS += --lib $(LIB)
+endif
+ifneq ($(FLIST),)
+  SYNTH_ARGS += --flist $(FLIST)
+endif
+
+# Syntax: make area-fmax [SCOPE=mage|cva6|soc|custom] [TOP=<module>] [CLK_PERIOD=1.0] [HIER=0|1]
+area-fmax:
+ifndef OSS_CAD_SUITE_DIR
+	$(error "OSS_CAD_SUITE_DIR is not set. Run 'source setup-env.sh' from root directory")
+endif
+	@python3 $(CVA6_REPO_DIR)/scripts/run_synth_sta.py --mode all $(SYNTH_ARGS)
+
+synth:
+ifndef OSS_CAD_SUITE_DIR
+	$(error "OSS_CAD_SUITE_DIR is not set. Run 'source setup-env.sh' from root directory")
+endif
+	@python3 $(CVA6_REPO_DIR)/scripts/run_synth_sta.py --mode synth $(SYNTH_ARGS)
+
+sta:
+ifndef OPENSTA_INSTALL_DIR
+	$(error "OPENSTA_INSTALL_DIR is not set. Run 'source setup-env.sh' from root directory")
+endif
+	@python3 $(CVA6_REPO_DIR)/scripts/run_synth_sta.py --mode sta $(SYNTH_ARGS)
+
 
 ###############################################################################
 # Common targets and rules
@@ -582,6 +626,10 @@ help:
 	@echo "   make magesim TAR=<target.c> OPT=<num> : Runs standalone Mage simulation"
 	@echo "   make magesim-all                      : Runs all tests in plot_perf.json and plots results"
 	@echo "   make magesim-bank_transfer            : Runs bank_transfer simulation and dumps results"
+	@echo "Synthesis & STA targets:"
+	@echo "   make area-fmax SCOPE=mage|cva6|soc [TOP=<mod>] [CLK_PERIOD=1.0] [HIER=0|1] [SYNTH_OPT=min|speed|area|aggressive]"
+	@echo "   make synth     SCOPE=mage|cva6|soc [TOP=<mod>] [SYNTH_OPT=min|speed|area|aggressive] : Yosys+slang synthesis only"
+	@echo "   make sta       SCOPE=mage|cva6|soc [TOP=<mod>] : Runs OpenSTA timing & Fmax on netlist"
 	@echo "Clean-up targets:"
 	@echo "   make clean_all   : Deletes ALL generated files"
 	@echo "Support for other simulators on the ToDo list..."
