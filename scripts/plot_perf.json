@@ -1,8 +1,8 @@
 {
   "params": {
     "note": "This block contains general information and configuration parameters for the graph. Note: All the paths are relative to the root directory, not the one of this file.",
-    "graph_title": "Forward NTT Performance Profiling: CVA6 Baselines (-O0 and -O3 -funroll-loops) vs. Mage CGRA (1, 2, 4 Computing Units)\nClock Cycles (mcycle) & Retired Instructions (minstret) Across 8 Test Configurations",
-    "zoom_title": "Zoomed View: Mage CGRA Configurations Breakdown (Excluding CVA6 Baselines)",
+    "graph_title": "Forward NTT Performance Profiling: CVA6 Gold (-O3 -funroll-loops) vs. Mage CGRA (CPU memcpy vs. PULP iDMA)\nClock Cycles (mcycle) & Retired Instructions (minstret) Across 7 Test Configurations",
+    "zoom_title": "Zoomed View: Mage CGRA Configurations Breakdown (CPU memcpy vs. iDMA)",
     "dest_path": "scripts/",
     "filename": "NTT_results.png",
     "DRAMBASE": "0x80000000",
@@ -74,26 +74,10 @@
   },
   "graph": {
     "note": "This block contains the description of each column of the graph.",
-    "gold_ntt_O0": {
-      "srcfile": "verif/tests/custom/mage_tests/gold_ntt/gold_ntt.c",
-      "optimization": 0,
-      "logfile": "verif/sim/out_2026-11-29/veri-testharness_sim/gold_ntt_opt0.cv32a60x.log",
-      "label": "Gold NTT (-O0)",
-      "zoom": false,
-      "speedup_with_respect_to": ["gold_ntt_O4"],
-      "stacks": [
-        {
-          "meaning": "Total cycles/instr for unoptimized (-O0) gold_ntt SW execution",
-          "cycles_data": [0],
-          "retinstr_data": "auto",
-          "color": "#2ECC71"
-        }
-      ]
-    },
     "gold_ntt_O4": {
       "srcfile": "verif/tests/custom/mage_tests/gold_ntt/gold_ntt.c",
       "optimization": 4,
-      "logfile": "verif/sim/out_2026-11-29/veri-testharness_sim/gold_ntt_opt4.cv32a60x.log",
+      "logfile": "verif/sim/out_2026-12-05/veri-testharness_sim/gold_ntt_opt4.cv32a60x.log",
       "label": "Gold NTT (-O3 -funroll-loops)",
       "zoom": false,
       "speedup_with_respect_to": ["gold_ntt_O4"],
@@ -109,9 +93,9 @@
     "ntt1u": {
       "srcfile": "verif/tests/custom/mage_tests/ntt1u/ntt1u.c",
       "optimization": 0,
-      "logfile": "verif/sim/out_2026-11-29/veri-testharness_sim/ntt1u_opt0.cv32a60x.log",
-      "label": "NTT 1U (funct.)",
-      "zoom": true,
+      "logfile": "verif/sim/out_2026-12-05/veri-testharness_sim/ntt1u_opt0.cv32a60x.log",
+      "label": "NTT 1U (CPU)",
+      "zoom": false,
       "speedup_with_respect_to": ["gold_ntt_O4"],
       "stacks": [
         {
@@ -146,11 +130,11 @@
         }
       ]
     },
-    "ntt1u_raw": {
-      "srcfile": "verif/tests/custom/mage_tests/ntt1u_raw/ntt1u_raw.c",
+    "ntt1u_dma": {
+      "srcfile": "verif/tests/custom/mage_tests/ntt1u_dma/ntt1u_dma.c",
       "optimization": 0,
-      "logfile": "verif/sim/out_2026-11-29/veri-testharness_sim/ntt1u_raw_opt0.cv32a60x.log",
-      "label": "NTT 1U (macro)",
+      "logfile": "verif/sim/out_2026-12-05/veri-testharness_sim/ntt1u_dma_opt0.cv32a60x.log",
+      "label": "NTT 1U (iDMA)",
       "zoom": true,
       "speedup_with_respect_to": ["gold_ntt_O4"],
       "stacks": [
@@ -189,9 +173,9 @@
     "ntt2u": {
       "srcfile": "verif/tests/custom/mage_tests/ntt2u/ntt2u.c",
       "optimization": 0,
-      "logfile": "verif/sim/out_2026-11-29/veri-testharness_sim/ntt2u_opt0.cv32a60x.log",
-      "label": "NTT 2U (funct.)",
-      "zoom": true,
+      "logfile": "verif/sim/out_2026-12-05/veri-testharness_sim/ntt2u_opt0.cv32a60x.log",
+      "label": "NTT 2U (CPU)",
+      "zoom": false,
       "speedup_with_respect_to": ["gold_ntt_O4"],
       "stacks": [
         {
@@ -226,11 +210,11 @@
         }
       ]
     },
-    "ntt2u_raw": {
-      "srcfile": "verif/tests/custom/mage_tests/ntt2u_raw/ntt2u_raw.c",
+    "ntt2u_dma": {
+      "srcfile": "verif/tests/custom/mage_tests/ntt2u_dma/ntt2u_dma.c",
       "optimization": 0,
-      "logfile": "verif/sim/out_2026-11-29/veri-testharness_sim/ntt2u_raw_opt0.cv32a60x.log",
-      "label": "NTT 2U (macro)",
+      "logfile": "verif/sim/out_2026-12-05/veri-testharness_sim/ntt2u_dma_opt0.cv32a60x.log",
+      "label": "NTT 2U (iDMA)",
       "zoom": true,
       "speedup_with_respect_to": ["gold_ntt_O4"],
       "stacks": [
@@ -269,8 +253,8 @@
     "ntt4u": {
       "srcfile": "verif/tests/custom/mage_tests/ntt4u/ntt4u.c",
       "optimization": 0,
-      "logfile": "verif/sim/out_2026-11-29/veri-testharness_sim/ntt4u_opt0.cv32a60x.log",
-      "label": "NTT 4U (funct.)",
+      "logfile": "verif/sim/out_2026-12-05/veri-testharness_sim/ntt4u_opt0.cv32a60x.log",
+      "label": "NTT 4U (CPU)",
       "zoom": true,
       "speedup_with_respect_to": ["gold_ntt_O4"],
       "stacks": [
@@ -306,12 +290,12 @@
         }
       ]
     },
-    "ntt4u_raw": {
-      "srcfile": "verif/tests/custom/mage_tests/ntt4u_raw/ntt4u_raw.c",
+    "ntt4u_dma": {
+      "srcfile": "verif/tests/custom/mage_tests/ntt4u_dma/ntt4u_dma.c",
       "optimization": 0,
-      "logfile": "verif/sim/out_2026-11-29/veri-testharness_sim/ntt4u_raw_opt0.cv32a60x.log",
-      "label": "NTT 4U (macro)",
-      "zoom": true,
+      "logfile": "verif/sim/out_2026-12-05/veri-testharness_sim/ntt4u_dma_opt0.cv32a60x.log",
+      "label": "NTT 4U (iDMA)",
+      "zoom": false,
       "speedup_with_respect_to": ["gold_ntt_O4"],
       "stacks": [
         {

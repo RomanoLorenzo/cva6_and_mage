@@ -505,14 +505,19 @@ module ariane_testharness #(
     '{ idx: ariane_soc::SPI,      start_addr: ariane_soc::SPIBase,      end_addr: ariane_soc::SPIBase + ariane_soc::SPILength           },
     '{ idx: ariane_soc::Ethernet, start_addr: ariane_soc::EthernetBase, end_addr: ariane_soc::EthernetBase + ariane_soc::EthernetLength },
     '{ idx: ariane_soc::GPIO,     start_addr: ariane_soc::GPIOBase,     end_addr: ariane_soc::GPIOBase + ariane_soc::GPIOLength         },
+    '{ idx: ariane_soc::IDMA,     start_addr: ariane_soc::IDMABase,     end_addr: ariane_soc::IDMABase + ariane_soc::IDMALength         },
     '{ idx: ariane_soc::DRAM,     start_addr: ariane_soc::DRAMBase,     end_addr: ariane_soc::DRAMBase + ariane_soc::DRAMLength         }
+// >>>>> MAGE_ATTACH_START: ADDR_MAP >>>>>
+    ,
+    '{ idx: ariane_soc::Mage, start_addr: ariane_soc::MageBase, end_addr: ariane_soc::MageBase + ariane_soc::MageLength }
+// <<<<< MAGE_ATTACH_END: ADDR_MAP <<<<<
   };
 
   localparam axi_pkg::xbar_cfg_t AXI_XBAR_CFG = '{
     NoSlvPorts: unsigned'(ariane_soc::NrSlaves),
     NoMstPorts: unsigned'(ariane_soc::NB_PERIPHERALS),
-    MaxMstTrans: unsigned'(1), // Probably requires update
-    MaxSlvTrans: unsigned'(1), // Probably requires update
+    MaxMstTrans: unsigned'(4),
+    MaxSlvTrans: unsigned'(4),
     FallThrough: 1'b0,
     LatencyMode: axi_pkg::NO_LATENCY,
     AxiIdWidthSlvPorts: unsigned'(ariane_axi_soc::IdWidth),
@@ -596,6 +601,9 @@ module ariane_testharness #(
     .ethernet  ( master[ariane_soc::Ethernet] ),
     .timer     ( master[ariane_soc::Timer]    ),
     .irq_o     ( irqs                         ),
+// >>>>> MAGE_ATTACH_START: PERIPH_IRQ_CONN >>>>>
+    .mage_irq_i( mage_intr                    ),
+// <<<<< MAGE_ATTACH_END: PERIPH_IRQ_CONN <<<<<
     .rx_i      ( rx                           ),
     .tx_o      ( tx                           ),
     .eth_txck  ( ),
@@ -616,6 +624,73 @@ module ariane_testharness #(
   );
 
   uart_bus #(.BAUD_RATE(115200), .PARITY_EN(0)) i_uart_bus (.rx(tx), .tx(rx), .rx_en(1'b1));
+
+// >>>>> MAGE_ATTACH_START: MAGE_WRAPPER_INST >>>>>
+  // ---------------
+  // Mage CGRA (Unified Native AXI4)
+  // ---------------
+  ariane_axi_soc::req_slv_t  mage_req;
+  ariane_axi_soc::resp_slv_t mage_resp;
+  logic                      mage_intr;
+
+  `AXI_ASSIGN_TO_REQ(mage_req, master[ariane_soc::Mage])
+  `AXI_ASSIGN_FROM_RESP(master[ariane_soc::Mage], mage_resp)
+
+  mage_axi_wrapper #(
+    .AxiAddrWidth ( AXI_ADDRESS_WIDTH            ),
+    .AxiDataWidth ( AXI_DATA_WIDTH               ),
+    .AxiIdWidth   ( ariane_axi_soc::IdWidthSlave ),
+    .AxiUserWidth ( AXI_USER_WIDTH               ),
+    .MaxTrans     ( 4                            ),
+    .axi_req_t    ( ariane_axi_soc::req_slv_t    ),
+    .axi_rsp_t    ( ariane_axi_soc::resp_slv_t   )
+  ) i_mage_axi_wrapper (
+    .clk_i       ( clk_i      ),
+    .rst_ni      ( ndmreset_n ),
+    .axi_req_i   ( mage_req   ),
+    .axi_rsp_o   ( mage_resp  ),
+    .mage_intr_o ( mage_intr  )
+  );
+// <<<<< MAGE_ATTACH_END: MAGE_WRAPPER_INST <<<<<
+
+  // ---------------
+  // PULP iDMA (64-bit AXI4 SoC DMA)
+  // ---------------
+  ariane_axi_soc::req_slv_t  idma_cfg_req;
+  ariane_axi_soc::resp_slv_t idma_cfg_resp;
+  ariane_axi::req_t          idma_mst_req;
+  ariane_axi::resp_t         idma_mst_resp;
+  logic                      idma_busy;
+
+  `AXI_ASSIGN_TO_REQ(idma_cfg_req, master[ariane_soc::IDMA])
+  `AXI_ASSIGN_FROM_RESP(master[ariane_soc::IDMA], idma_cfg_resp)
+
+  `AXI_ASSIGN_FROM_REQ(slave[2], idma_mst_req)
+  `AXI_ASSIGN_TO_RESP(idma_mst_resp, slave[2])
+
+  idma_cva6_top #(
+    .AxiDataWidth  ( AXI_DATA_WIDTH               ),
+    .AxiAddrWidth  ( AXI_ADDRESS_WIDTH            ),
+    .AxiSlvIdWidth ( ariane_axi_soc::IdWidthSlave ),
+    .AxiMstIdWidth ( ariane_axi::IdWidth          ),
+    .AxiMstUserW   ( AXI_USER_WIDTH               ),
+    .NumAxInFlight ( 4                            ),
+    .BufferDepth   ( 4                            ),
+    .axi_slv_req_t ( ariane_axi_soc::req_slv_t    ),
+    .axi_slv_rsp_t ( ariane_axi_soc::resp_slv_t   ),
+    .axi_mst_req_t ( ariane_axi::req_t            ),
+    .axi_mst_rsp_t ( ariane_axi::resp_t           ),
+    .axi_ar_chan_t ( ariane_axi::ar_chan_t        ),
+    .axi_aw_chan_t ( ariane_axi::aw_chan_t        )
+  ) i_idma_cva6_top (
+    .clk_i         ( clk_i         ),
+    .rst_ni        ( ndmreset_n    ),
+    .axi_cfg_req_i ( idma_cfg_req  ),
+    .axi_cfg_rsp_o ( idma_cfg_resp ),
+    .axi_mst_req_o ( idma_mst_req  ),
+    .axi_mst_rsp_i ( idma_mst_resp ),
+    .busy_o        ( idma_busy     )
+  );
 
   // ---------------
   // Core

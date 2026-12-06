@@ -11,13 +11,17 @@
 // Author: Florian Zaruba, ETH Zurich
 // Description: Contains SoC information as constants
 package ariane_soc;
+// >>>>> MAGE_ATTACH_START: CONFIG_INFO >>>>>
+// MAGE_ATTACHED_CONFIG: ips/Mage-and-Rogue/config/dae/cfg_ntt_1u_3stream.hjson
+// <<<<< MAGE_ATTACH_END: CONFIG_INFO <<<<<
+
   // M-Mode Hart, S-Mode Hart
   localparam int unsigned NumTargets = 2;
   // Uart, SPI, Ethernet, reserved
   localparam int unsigned NumSources = 30;
   localparam int unsigned MaxPriority = 7;
 
-  localparam NrSlaves = 2; // actually masters, but slaves on the crossbar
+  localparam NrSlaves = 3; // actually masters, but slaves on the crossbar: CVA6, DM, iDMA
 
   typedef enum int unsigned {
     DRAM     = 0,
@@ -29,10 +33,18 @@ package ariane_soc;
     PLIC     = 6,
     CLINT    = 7,
     ROM      = 8,
-    Debug    = 9
+    Debug    = 9,
+    IDMA     = 10
+// >>>>> MAGE_ATTACH_START: SLAVES_ENUM >>>>>
+    ,
+    Mage = 11
+// <<<<< MAGE_ATTACH_END: SLAVES_ENUM <<<<<
   } axi_slaves_t;
 
-  localparam NB_PERIPHERALS = Debug + 1;
+  // >>>>> MAGE_ATTACH_START: NB_PERIPHERALS >>>>>
+  localparam NB_PERIPHERALS = Mage + 1;
+// ORIG: localparam NB_PERIPHERALS = IDMA + 1;
+// <<<<< MAGE_ATTACH_END: NB_PERIPHERALS <<<<<
 
 
   localparam logic[63:0] DebugLength    = 64'h1000;
@@ -44,6 +56,10 @@ package ariane_soc;
   localparam logic[63:0] SPILength      = 64'h800000;
   localparam logic[63:0] EthernetLength = 64'h10000;
   localparam logic[63:0] GPIOLength     = 64'h1000;
+  localparam logic[63:0] IDMALength     = 64'h1000;
+// >>>>> MAGE_ATTACH_START: LENGTHS >>>>>
+  localparam logic[63:0] MageLength = 64'h200000;
+// <<<<< MAGE_ATTACH_END: LENGTHS <<<<<
 `ifdef NEXYS_VIDEO
   localparam logic[63:0] DRAMLength     = 64'h20000000; // 512MByte of DDR on Nexys video board
 `else
@@ -63,6 +79,10 @@ package ariane_soc;
     SPIBase      = 64'h2000_0000,
     EthernetBase = 64'h3000_0000,
     GPIOBase     = 64'h4000_0000,
+    IDMABase     = 64'h6000_0000,
+// >>>>> MAGE_ATTACH_START: BASE_ADDRS >>>>>
+    MageBase = 64'hF0000000,
+// <<<<< MAGE_ATTACH_END: BASE_ADDRS <<<<<
     DRAMBase     = 64'h8000_0000
   } soc_bus_start_t;
 

@@ -1,0 +1,41 @@
+// PULP iDMA RW-AXI Backend & CVA6 Wrapper Flist
++incdir+${CVA6_REPO_DIR}/ips/iDMA/src/include
++incdir+${CVA6_REPO_DIR}/ips/iDMA/target/rtl/include
+
+// Common Cells v2 cc_* primitives (conflict-free with CVA6 common_cells)
+${CVA6_REPO_DIR}/ips/iDMA/vendor/common_cells/src/cc_pkg.sv
+${CVA6_REPO_DIR}/ips/iDMA/vendor/common_cells/src/cc_fall_through_register.sv
+${CVA6_REPO_DIR}/ips/iDMA/vendor/common_cells/src/cc_spill_register_flushable.sv
+${CVA6_REPO_DIR}/ips/iDMA/vendor/common_cells/src/cc_spill_register.sv
+${CVA6_REPO_DIR}/ips/iDMA/vendor/common_cells/src/cc_stream_register.sv
+${CVA6_REPO_DIR}/ips/iDMA/vendor/common_cells/src/cc_stream_fork.sv
+${CVA6_REPO_DIR}/ips/iDMA/vendor/common_cells/src/cc_fifo.sv
+${CVA6_REPO_DIR}/ips/iDMA/vendor/common_cells/src/cc_stream_fifo.sv
+${CVA6_REPO_DIR}/ips/iDMA/vendor/common_cells/src/cc_passthrough_stream_fifo.sv
+${CVA6_REPO_DIR}/ips/iDMA/vendor/common_cells/src/cc_stream_fifo_optimal_wrap.sv
+
+// iDMA Packages
+${CVA6_REPO_DIR}/ips/iDMA/src/idma_pkg.sv
+${CVA6_REPO_DIR}/ips/iDMA/src/idma_float_pkg.sv
+
+// iDMA Backend Submodules
+${CVA6_REPO_DIR}/ips/iDMA/src/backend/idma_axi_read.sv
+${CVA6_REPO_DIR}/ips/iDMA/src/backend/idma_axi_write.sv
+${CVA6_REPO_DIR}/ips/iDMA/src/backend/idma_channel_coupler.sv
+${CVA6_REPO_DIR}/ips/iDMA/src/backend/idma_dataflow_element.sv
+${CVA6_REPO_DIR}/ips/iDMA/src/backend/idma_error_handler.sv
+${CVA6_REPO_DIR}/ips/iDMA/src/backend/idma_legalizer_page_splitter.sv
+${CVA6_REPO_DIR}/ips/iDMA/src/backend/idma_legalizer_pow2_splitter.sv
+${CVA6_REPO_DIR}/ips/iDMA/src/backend/idma_otf_transpose.sv
+${CVA6_REPO_DIR}/ips/iDMA/src/backend/idma_otf_mxquant.sv
+${CVA6_REPO_DIR}/ips/iDMA/src/backend/idma_otf_mxdequant.sv
+${CVA6_REPO_DIR}/ips/iDMA/src/backend/idma_otf_compute.sv
+
+// MARIO-generated RW-AXI Backend & Legalizer & Transport Layer
+${CVA6_REPO_DIR}/ips/iDMA/target/rtl/idma_legalizer_rw_axi.sv
+${CVA6_REPO_DIR}/ips/iDMA/target/rtl/idma_transport_layer_rw_axi.sv
+${CVA6_REPO_DIR}/ips/iDMA/target/rtl/idma_backend_rw_axi.sv
+
+// Transfer ID Generator & CVA6 Top Wrapper
+${CVA6_REPO_DIR}/ips/iDMA/src/frontend/idma_transfer_id_gen.sv
+${CVA6_REPO_DIR}/ips/iDMA/target/rtl/idma_cva6_top.sv

@@ -50,15 +50,12 @@ This is unnecessary if you've already executed `source setup-env.sh` from the ro
 You can run the simulation **from the `./verif/sim` directory**:
 
 ```Bash
-make magesim TAR=<path to file in directory ../tests/custom/mage_tests/>
+make magesim TAR=<path to file in directory ../tests/custom/mage_tests/> OPT=<optimization level>
 ```
-e.g.
-```Bash
-make magesim TAR=bank_transfer/bank_transfer.c
-```
-or to run NTT tests:
+e.g., to run NTT tests (CPU `memcpy_u32` or PULP iDMA burst transfer):
 ```Bash
 make magesim TAR=ntt4u/ntt4u.c
+make magesim TAR=ntt4u_dma/ntt4u_dma.c OPT=3
 ```
 
 ### Automatic Configuration Validation
@@ -201,6 +198,15 @@ python3 mage-detach
 
 ### Preliminary results
 
-Mage's first release's ([repo](https://github.com/RomanoLorenzo/cva6_and_mage/tree/5b6a03737b7caa0fca5e250611fd222527ba4074)) performance running NTT algorithm: ![docs/Mage/NTT_results_first.png](docs/Mage/NTT_results_first.png "Mage's first release's performance running NTT algorithm")
+Mage's first release's ([repo](https://github.com/RomanoLorenzo/cva6_and_mage/tree/5b6a03737b7caa0fca5e250611fd222527ba4074)) performance running NTT algorithm:
+![docs/Mage/NTT_results_first.png](docs/Mage/NTT_results_first.png "Mage's first release's performance running NTT algorithm")
 
-Mage's latest release's performance running NTT: ![docs/Mage/NTT_results_memcpy.png](docs/Mage/NTT_results_latest.png "Mage's latest release's performance running NTT algorithm")
+Mage's latest release's performance running NTT:
+![docs/Mage/NTT_results_memcpy.png](docs/Mage/NTT_results_latest.png "Mage's latest release's performance running NTT algorithm")
+
+#### Why such a difference?
+The versions marked as _CPU_ use the CPU to transfer the samples:
+![docs/Mage/ntt1u_AXI_write_transanction.png](docs/Mage/ntt1u_AXI_write_transanction.png "CPU-Mage transfer of NTT samples")
+
+The versions marked as _iDMA_ use the [iDMA](https://github.com/pulp-platform/iDMA) to transfer the samples:
+![docs/Mage/ntt1u_dma_AXI_write_transanction.png](docs/Mage/ntt1u_dma_AXI_write_transanction.png "DMA-Mage transfer of NTT samples")

@@ -1,0 +1,355 @@
+// Copyright 2026 Politecnico di Torino.
+// Solderpad Hardware License, Version 2.1, see LICENSE.md for details.
+// SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1
+//
+// File: ntt2u_dma.c
+// Description: Full 8-stage Radix-2 NTT verification + DMA throughput benchmark
+//              on Mage CGRA (U = 2, 10 SpM banks) using PULP iDMA over CVA6's
+//              64-bit AXI4 crossbar and Mage's unified native AXI4 interface.
+//              PHASE_INIT_SPM_WRITE and PHASE_FINAL_SPM_READ use 64-bit iDMA
+//              INCR bursts (1024 B = 128 x 64b beats) instead of CPU memcpy_u32.
+
+// MAGE_CFG_HJSON = ips/Mage-and-Rogue/config/dae/cfg_ntt_2u_3stream.hjson
+
+#include <stdint.h>
+#include <stdio.h>
+#include <stdbool.h>
+
+#include "mage.h"
+#include "mage_cva6.h"
+#include "mage_regs.h"
+#include "idma_cva6.h"
+
+#include "encoding.h"
+
+#define NUM_PERF_PHASES 19
+
+typedef enum {
+  PHASE_INIT_SPM_WRITE      = 0,
+  PHASE_CFG_STAGE_INDEP     = 1,
+  PHASE_CFG_STAGE_0         = 2,
+  PHASE_EXEC_STAGE_0        = 3,
+  PHASE_CFG_STAGE_1         = 4,
+  PHASE_EXEC_STAGE_1        = 5,
+  PHASE_CFG_STAGE_2         = 6,
+  PHASE_EXEC_STAGE_2        = 7,
+  PHASE_CFG_STAGE_3         = 8,
+  PHASE_EXEC_STAGE_3        = 9,
+  PHASE_CFG_STAGE_4         = 10,
+  PHASE_EXEC_STAGE_4        = 11,
+  PHASE_CFG_STAGE_5         = 12,
+  PHASE_EXEC_STAGE_5        = 13,
+  PHASE_CFG_STAGE_6         = 14,
+  PHASE_EXEC_STAGE_6        = 15,
+  PHASE_CFG_STAGE_7         = 16,
+  PHASE_EXEC_STAGE_7        = 17,
+  PHASE_FINAL_SPM_READ      = 18
+} perf_phase_t;
+
+typedef struct {
+  uint32_t cycles;
+  uint32_t instr;
+} phase_metric_t;
+
+static phase_metric_t perf_data[NUM_PERF_PHASES];
+static uint32_t start_instret;
+
+#define PERF_START() do { \
+  write_csr(mcycle, 0); \
+  start_instret = (uint32_t)read_csr(minstret); \
+} while (0)
+
+#define PERF_STOP(p) do { \
+  perf_data[p].cycles = (uint32_t)read_csr(mcycle); \
+  perf_data[p].instr  = (uint32_t)read_csr(minstret) - start_instret; \
+} while (0)
+
+#define PERF_MAGIC 0x50455246U // 'PERF'
+
+#define DRAM_BASE             ((volatile uint32_t *)(0x80000000UL))
+// Untouched high DRAM region avoids stale D-cache lines on HPDCACHE_WT when iDMA writes back
+#define DMA_OUT_DRAM_ADDR     0x80200000UL
+#define N                     256U
+#define Q_VAL                 8380417U  // Modulus q
+#define QINV_VAL              58728449U // q^(-1) mod 2^32
+#define N_UNITS               2U        // 2 Computing Unit(s)
+
+/* Twiddle factors from official CRYSTALS-Dilithium repository */
+static const int32_t zetas[N] = {
+         0,    25847, -2608894,  -518909,   237124,  -777960,  -876248,   466468,
+   1826347,  2353451,  -359251, -2091905,  3119733, -2884855,  3111497,  2680103,
+   2725464,  1024112, -1079900,  3585928,  -549488, -1119584,  2619752, -2108549,
+  -2118186, -3859737, -1399561, -3277672,  1757237,   -19422,  4010497,   280005,
+   2706023,    95776,  3077325,  3530437, -1661693, -3592148, -2537516,  3915439,
+  -3861115, -3043716,  3574422, -2867647,  3539968,  -300467,  2348700,  -539299,
+  -1699267, -1643818,  3505694, -3821735,  3507263, -2140649, -1600420,  3699596,
+    811944,   531354,   954230,  3881043,  3900724, -2556880,  2071892, -2797779,
+  -3930395, -1528703, -3677745, -3041255, -1452451,  3475950,  2176455, -1585221,
+  -1257611,  1939314, -4083598, -1000202, -3190144, -3157330, -3632928,   126922,
+   3412210,  -983419,  2147896,  2715295, -2967645, -3693493,  -411027, -2477047,
+   -671102, -1228525,   -22981, -1308169,  -381987,  1349076,  1852771, -1430430,
+  -3343383,   264944,   508951,  3097992,    44288, -1100098,   904516,  3958618,
+  -3724342,    -8578,  1653064, -3249728,  2389356,  -210977,   759969, -1316856,
+    189548, -3553272,  3159746, -1851402, -2409325,  -177440,  1315589,  1341330,
+   1285669, -1584928,  -812732, -1439742, -3019102, -3881060, -3628969,  3839961,
+   2091667,  3407706,  2316500,  3817976, -3342478,  2244091, -2446433, -3562462,
+    266997,  2434439, -1235728,  3513181, -3520352, -3759364, -1197226, -3193378,
+    900702,  1859098,   909542,   819034,   495491, -1613174,   -43260,  -522500,
+   -655327, -3122442,  2031748,  3207046, -3556995,  -525098,  -768622, -3595838,
+    342297,   286988, -2437823,  4108315,  3437287, -3342277,  1735879,   203044,
+   2842341,  2691481, -2590150,  1265009,  4055324,  1247620,  2486353,  1595974,
+  -3767016,  1250494,  2635921, -3548272, -2994039,  1869119,  1903435, -1050970,
+  -1333058,  1237275, -3318210, -1430225,  -451100,  1312455,  3306115, -1962642,
+  -1279661,  1917081, -2546312, -1374803,  1500165,   777191,  2235880,  3406031,
+   -542412, -2831860, -1671176, -1846953, -2584293, -3724270,   594136, -3776993,
+  -2013608,  2432395,  2454455,  -164721,  1957272,  3369112,   185531, -1207385,
+  -3183426,   162844,  1616392,  3014001,   810149,  1652634, -3694233, -1799107,
+  -3038916,  3523897,  3866901,   269760,  2213111,  -975884,  1717735,   472078,
+   -426683,  1723600, -1803090,  1910376, -1667432, -1104333,  -260646, -3833893,
+  -2939036, -2235985,  -420899, -2286327,   183443,  -976891,  1612842, -3545687,
+   -554416,  3919660,   -48306, -1362209,  3937738,  1400424,  -846154,  1976782
+};
+
+int32_t montgomery_reduce(int64_t a);
+void ntt(int32_t a[N]);
+void loadZetasIntoSpM(void);
+void clearPongBanks(void);
+uint32_t compareOutputs(const volatile int32_t *hw, const int32_t *gold, uint32_t len);
+void configureStageIndependentRegs(void);
+void configureStage(uint32_t stage);
+
+static int32_t vec_in[N] __attribute__((aligned(64)));
+static int32_t gold_out[N];
+
+int main(void) {
+  clear_csr(mcountinhibit, 1);
+
+  for (uint32_t i = 0; i < N; i++) {
+    vec_in[i] = (int32_t)(i * 17U) - 123;
+    gold_out[i] = vec_in[i];
+  }
+
+  ntt(gold_out);
+
+  REG_BLOCK_SIZE = 0x00000000U;
+  loadZetasIntoSpM();
+  clearPongBanks();
+
+  // Set CPU XOR mode for Ping SpM sample access
+  REG_STREAM_XOR_MODE = (1U << 1) | (1U << 0);
+  REG_BLOCK_SIZE = (1U << MAGE_BLOCK_SIZE_CPU_XOR_MODE_BIT) | 2U;
+
+  // Phase 0: Initial SpM sample write via PULP iDMA (1024 B = 128 x 64-bit AXI4 beats)
+  uint64_t src_addr = (uint64_t)(uintptr_t)vec_in;
+  uint64_t spm_addr = (uint64_t)MAGE_DATA_BASE;
+  uint64_t dst_addr = (uint64_t)DMA_OUT_DRAM_ADDR;
+
+  PERF_START();
+  idma_memcpy(spm_addr, src_addr, N * sizeof(uint32_t));
+  PERF_STOP(PHASE_INIT_SPM_WRITE);
+
+  // Phase 1: Stage-independent configuration register write
+  PERF_START();
+  configureStageIndependentRegs();
+  asm volatile("fence w, w" ::: "memory");
+  PERF_STOP(PHASE_CFG_STAGE_INDEP);
+
+  for (uint32_t s = 0; s < 8U; s++) {
+    PERF_START();
+    configureStage(s);
+    asm volatile("fence w, w" ::: "memory");
+    PERF_STOP(2U + 2U * s);
+
+    PERF_START();
+    mage_start();
+    mage_wait_done();
+    PERF_STOP(3U + 2U * s);
+  }
+
+  // Phase 18: Final SpM sample readback via PULP iDMA (1024 B = 128 x 64-bit AXI4 beats)
+  PERF_START();
+  idma_memcpy(dst_addr, spm_addr, N * sizeof(uint32_t));
+  PERF_STOP(PHASE_FINAL_SPM_READ);
+
+  volatile int32_t *hw_out = (volatile int32_t *)(uintptr_t)DMA_OUT_DRAM_ADDR;
+  uint32_t total_errors = compareOutputs(hw_out, gold_out, N);
+
+  DRAM_BASE[0] = (total_errors == 0) ? (0xCAFE0000U | N_UNITS) : 0xDEADBEEFU;
+  DRAM_BASE[1] = total_errors;
+  DRAM_BASE[2] = (uint32_t)hw_out[0];
+  DRAM_BASE[3] = (uint32_t)gold_out[0];
+  DRAM_BASE[4] = (uint32_t)hw_out[1];
+  DRAM_BASE[5] = (uint32_t)gold_out[1];
+
+  DRAM_BASE[10] = PERF_MAGIC;
+  for (int i = 0; i < NUM_PERF_PHASES; i++) {
+    DRAM_BASE[12 + 2 * i]     = perf_data[i].cycles;
+    DRAM_BASE[12 + 2 * i + 1] = perf_data[i].instr;
+  }
+
+  return (int)total_errors;
+}
+
+int32_t montgomery_reduce(int64_t a) {
+  int32_t t;
+  t = (int64_t)(int32_t)a * (int64_t)QINV_VAL;
+  t = (a - (int64_t)t * (int64_t)Q_VAL) >> 32;
+  return t;
+}
+
+void ntt(int32_t a[N]) {
+  unsigned int len, start, j, k;
+  int32_t zeta, t;
+
+  k = 0;
+  for (len = 128; len > 0; len >>= 1) {
+    for (start = 0; start < N; start = j + len) {
+      zeta = zetas[++k];
+      for (j = start; j < start + len; ++j) {
+        t = montgomery_reduce((int64_t)zeta * a[j + len]);
+        a[j + len] = a[j] - t;
+        a[j] = a[j] + t;
+      }
+    }
+  }
+}
+
+void loadZetasIntoSpM(void) {
+  volatile uint32_t *spm_zeta0 = MAGE_BANK(8);
+  volatile uint32_t *spm_zeta1 = MAGE_BANK(9);
+  for (uint32_t i = 0; i < N; i++) {
+    spm_zeta0[i] = (uint32_t)zetas[i];
+    spm_zeta1[i] = (uint32_t)zetas[i];
+  }
+  asm volatile("fence w, w" ::: "memory");
+}
+
+void clearPongBanks(void) {
+  for (uint32_t b = 4; b < 8; b++) {
+    volatile uint32_t *bank = MAGE_BANK(b);
+    for (uint32_t i = 0; i < (N / 4U); i++) {
+      bank[i] = 0x55AA55AAU;
+    }
+  }
+  asm volatile("fence w, w" ::: "memory");
+}
+
+uint32_t compareOutputs(const volatile int32_t *hw, const int32_t *gold, uint32_t len) {
+  uint32_t errs = 0;
+  for (uint32_t i = 0; i < len; i++) {
+    if (hw[i] != gold[i]) {
+      errs++;
+    }
+  }
+  return errs;
+}
+
+void configureStageIndependentRegs(void) {
+  REG_GEN_CFG = (1U << 18) | 1U;
+  REG_BLOCK_SIZE = (1U << MAGE_BLOCK_SIZE_CPU_XOR_MODE_BIT) | 2U;
+  REG_STREAM_XOR_MODE = (1U << 1) | (1U << 0);
+  REG_ILB_HWL = 0x00000000U;
+  REG_INC_HWL = 0x01010101U;
+
+  REG_ACC_HWLP_SEL_0 = 0x00000000U;
+  REG_ACC_HWLP_SEL_1 = 0x00000000U;
+  REG_LOAD_AGE_SEL(0) = 0x0004E4E4U;
+  REG_PEA_DMEM_SEL(0) = 0x0004E4E4U;
+  REG_OUT_PEA_SEL = 0x000FFFFFU;
+  for (uint32_t cu = 0; cu < N_UNITS; cu++) {
+    mage_set_pe_constant(QINV_VAL, 2U * cu, 1);
+    mage_set_pe_constant(Q_VAL,    2U * cu, 2);
+  }
+
+  for (uint32_t cu = 0; cu < N_UNITS; cu++) {
+    uint32_t r0 = 2U * cu;
+    uint32_t r1 = 2U * cu + 1U;
+    REG_CFG_PE(r0, 1) = MAGE_BUILD_PE_CFG_EXT(MAGE_PE_OP_MUL,  MAGE_PE_MUX_SW,       MAGE_PE_MUX_CONST, 0, MAGE_D_PE_INPUT, 0, MAGE_PE_MUX_DOWN, MAGE_DELAY_DEPTH_1);
+    REG_CFG_PE(r0, 2) = MAGE_BUILD_PE_CFG_EXT(MAGE_PE_OP_MULH, MAGE_PE_MUX_LEFT,     MAGE_PE_MUX_CONST, 0, MAGE_D_DELAY_OP, MAGE_D_LEFT, 0, MAGE_DELAY_DEPTH_1);
+    REG_CFG_PE(r1, 2) = MAGE_BUILD_PE_CFG_EXT(MAGE_PE_OP_SUB,  MAGE_PE_MUX_DELAY_OP, MAGE_PE_MUX_UP,   MAGE_D_UP, MAGE_D_DELAY_OP, MAGE_D_LEFT, 0, MAGE_DELAY_DEPTH_1);
+    REG_CFG_PE(r0, 3) = MAGE_BUILD_PE_CFG_EXT(MAGE_PE_OP_ADD,  MAGE_PE_MUX_DELAY_OP, MAGE_PE_MUX_SW,   MAGE_D_SW, MAGE_D_PE_OP_NONE, 0, 0, MAGE_DELAY_DEPTH_1);
+    REG_CFG_PE(r1, 3) = MAGE_BUILD_PE_CFG_EXT(MAGE_PE_OP_SUB,  MAGE_PE_MUX_DELAY_OP, MAGE_PE_MUX_LEFT, MAGE_D_LEFT, MAGE_D_PE_OP_NONE, 0, 0, MAGE_DELAY_DEPTH_1);
+  }
+  asm volatile("fence w, w" ::: "memory");
+}
+
+void configureStage(uint32_t stage) {
+  uint32_t p = 7U - stage;
+  uint32_t J = 1U << p;
+  bool is_ping_load = ((stage & 1U) == 0U);
+
+  uint32_t flb_reg;
+  uint32_t s0, s1;
+  uint32_t z0, z1;
+  uint32_t base_upper[N_UNITS];
+  uint32_t base_lower[N_UNITS];
+  uint32_t base_zeta[N_UNITS];
+
+  if (p >= 1U) {
+    uint32_t L0 = J / 2U;
+    uint32_t L1 = 128U / J;
+    flb_reg = ((L1 - 1U) << 8) | (L0 - 1U);
+    s0 = 2U;
+    s1 = (stage == 0U) ? 0U : (2U * J);
+    z0 = 0U;
+    z1 = 1U;
+    base_upper[0] = 0U; base_lower[0] = J;
+    base_upper[1] = 1U; base_lower[1] = J + 1U;
+    base_zeta[0]  = 1U << stage;
+    base_zeta[1]  = 1U << stage;
+  } else {
+    flb_reg = 63U;
+    s0 = 4U; s1 = 0U;
+    z0 = 2U; z1 = 0U;
+    base_upper[0] = 0U; base_lower[0] = 1U;
+    base_upper[1] = 2U; base_lower[1] = 3U;
+    base_zeta[0]  = 128U;
+    base_zeta[1]  = 129U;
+  }
+
+  REG_ILB_HWL = 0x00000000U;
+  REG_FLB_HWL = flb_reg;
+
+  uint32_t ping_pong_stride = (s0 & 0xFFU) | ((s1 & 0xFFU) << 8);
+  uint32_t zeta_stride      = (z0 & 0xFFU) | ((z1 & 0xFFU) << 8);
+
+  for (int i = 0; i < 8; i++) {
+    REG_STRIDES(i) = ping_pong_stride;
+  }
+  for (int i = 8; i < 10; i++) {
+    REG_STRIDES(i) = zeta_stride;
+  }
+
+  uint32_t n_banks_val = 2U;
+  for (uint32_t cu = 0; cu < N_UNITS; cu++) {
+    uint32_t load_u  = (1U << 31) | (base_upper[cu] << 15) | (1U << 13) | (n_banks_val << 7) | (4U << 4) | (0U << 0);
+    uint32_t load_l  = (1U << 31) | (base_lower[cu] << 15) | (1U << 13) | (n_banks_val << 7) | (4U << 4) | (0U << 0);
+    uint32_t store_u = (1U << 31) | (base_upper[cu] << 15) | (0U << 13) | (n_banks_val << 7) | (4U << 4) | (7U << 0);
+    uint32_t store_l = (1U << 31) | (base_lower[cu] << 15) | (0U << 13) | (n_banks_val << 7) | (4U << 4) | (7U << 0);
+    uint32_t load_z  = (1U << 31) | (base_zeta[cu]  << 15) | (1U << 13) | ((cu & 3U) << 9) | (0U << 7) | (4U << 4) | (0U << 0);
+
+    if (is_ping_load) {
+      REG_CFG_MAGE_AGE(2 * cu)         = load_u;
+      REG_CFG_MAGE_AGE(2 * cu + 1)     = load_l;
+      REG_CFG_MAGE_AGE(4 + 2 * cu)     = store_u;
+      REG_CFG_MAGE_AGE(4 + 2 * cu + 1) = store_l;
+    } else {
+      REG_CFG_MAGE_AGE(4 + 2 * cu)     = load_u;
+      REG_CFG_MAGE_AGE(4 + 2 * cu + 1) = load_l;
+      REG_CFG_MAGE_AGE(2 * cu)         = store_u;
+      REG_CFG_MAGE_AGE(2 * cu + 1)     = store_l;
+    }
+    REG_CFG_MAGE_AGE(8 + cu) = load_z;
+  }
+
+  uint32_t mem_in_sample = is_ping_load ? MAGE_PE_MUX_MEM_IN_0 : MAGE_PE_MUX_MEM_IN_1;
+  for (uint32_t cu = 0; cu < N_UNITS; cu++) {
+    uint32_t r0 = 2U * cu;
+    uint32_t r1 = 2U * cu + 1U;
+    REG_CFG_PE(r0, 0) = MAGE_BUILD_PE_CFG_EXT(MAGE_PE_OP_NOP,  mem_in_sample, 0, 0, MAGE_D_PE_INPUT, 0, mem_in_sample, MAGE_DELAY_DEPTH_1);
+    REG_CFG_PE(r1, 0) = MAGE_BUILD_PE_CFG_EXT(MAGE_PE_OP_MUL,  mem_in_sample, MAGE_PE_MUX_MEM_IN_2, 0, MAGE_D_DELAY_OP, MAGE_D_UP,   0, MAGE_DELAY_DEPTH_1);
+    REG_CFG_PE(r1, 1) = MAGE_BUILD_PE_CFG_EXT(MAGE_PE_OP_MULH, mem_in_sample, MAGE_PE_MUX_MEM_IN_2, 0, MAGE_D_DELAY_OP, MAGE_D_LEFT, 0, MAGE_DELAY_DEPTH_1);
+  }
+
+  asm volatile("fence w, w" ::: "memory");
+}

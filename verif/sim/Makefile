@@ -548,7 +548,7 @@ endif
 		-nostartfiles -g ../tests/custom/common/syscalls.c \
 		../tests/custom/common/crt.S -lgcc \
 		-I../tests/custom/env -I../tests/custom/common \
-		-I../../ips/Mage-and-Rogue/sw ../../ips/Mage-and-Rogue/sw/mage.c"
+		-I../../ips/Mage-and-Rogue/sw -I../../ips/iDMA/sw ../../ips/Mage-and-Rogue/sw/mage.c"
 	@cp -f $(LOGFILE) $(SIM_OUT_DIR)$(basename $(notdir $(TAR)))_opt$(OPT_LVL).cv32a60x.log 2>/dev/null || true
 
 JSON_CFG ?= ../../scripts/plot_perf.json

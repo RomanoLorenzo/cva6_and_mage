@@ -195,15 +195,23 @@ class MageSoCManager:
         # or next power-of-2 if spm_bytes > 1MB
         data_window_bytes = max(0x100000, 1 << (spm_bytes - 1).bit_length())
 
+        # Unified AXI window: SpM [0xF000_0000 .. +1MB) + CSR [0xF010_0000 .. +4KB)
+        # Total Mage window = 2 MB (0x200000) when SpM <= 1MB
+        mage_len = 2 * data_window_bytes
+
         return {
             "n_banks": n_age_tot,
             "num_words": num_words,
             "spm_bytes": spm_bytes,
             "data_window_bytes": data_window_bytes,
-            "ctrl_base": 0x50000000,
+            "mage_base": 0xF0000000,
+            "mage_len": mage_len,
+            "ctrl_base": 0xF0100000,
             "ctrl_len": 0x1000,
             "data_base": 0xF0000000,
             "data_len": data_window_bytes,
+            "idma_base": 0x60000000,
+            "idma_len": 0x1000,
             "plic_irq_source": 7,
         }
 
@@ -266,8 +274,9 @@ class MageSoCManager:
         print("[INFO] Applying Mage attachment modifications:")
         print(f"       Configuration: {self.config_path.name}")
         print(f"       SpM: {params['n_banks']} banks x {params['num_words']} words = {params['spm_bytes'] / 1024:.1f} KB")
-        print(f"       MageCtrlBase: 0x{params['ctrl_base']:08X} (Length: 0x{params['ctrl_len']:X})")
-        print(f"       MageDataBase: 0x{params['data_base']:08X} (Length: 0x{params['data_len']:X})")
+        print(f"       MageBase (Unified): 0x{params['mage_base']:08X} (Length: 0x{params['mage_len']:X})")
+        print(f"         -> SpM Window: 0x{params['data_base']:08X} (0x{params['data_len']:X}), CSR Window: 0x{params['ctrl_base']:08X} (0x{params['ctrl_len']:X})")
+        print(f"       IDMABase: 0x{params['idma_base']:08X} (Length: 0x{params['idma_len']:X})")
         print(f"       PLIC IRQ Source: {params['plic_irq_source']}")
 
         # 1. Modify ariane_soc_pkg.sv
@@ -347,57 +356,54 @@ class MageSoCManager:
             content = content[:pkg_target.start()] + info_inj + content[pkg_target.end():]
 
         # A. Enum axi_slaves_t
-        enum_target = re.search(r"(\bDebug\s*=\s*9\s*)(\n\s*\}\s*axi_slaves_t;)", content)
+        enum_target = re.search(r"(\bIDMA\s*=\s*10\s*)(\n\s*\}\s*axi_slaves_t;)", content)
         if not enum_target:
-            raise RuntimeError("Could not find 'Debug = 9' in ariane_soc_pkg.sv")
+            raise RuntimeError("Could not find 'IDMA = 10' in ariane_soc_pkg.sv")
         enum_inj = (
             f"{enum_target.group(1)}\n"
             f"// >>>>> MAGE_ATTACH_START: SLAVES_ENUM >>>>>\n"
             f"    ,\n"
-            f"    MageCtrl = 10,\n"
-            f"    MageData = 11\n"
+            f"    Mage = 11\n"
             f"// <<<<< MAGE_ATTACH_END: SLAVES_ENUM <<<<<"
             f"{enum_target.group(2)}"
         )
         content = content[:enum_target.start()] + enum_inj + content[enum_target.end():]
 
         # B. NB_PERIPHERALS
-        nb_periph_target = re.search(r"(localparam\s+NB_PERIPHERALS\s*=\s*Debug\s*\+\s*1\s*;)", content)
+        nb_periph_target = re.search(r"(localparam\s+NB_PERIPHERALS\s*=\s*IDMA\s*\+\s*1\s*;)", content)
         if not nb_periph_target:
-            raise RuntimeError("Could not find 'localparam NB_PERIPHERALS = Debug + 1;' in ariane_soc_pkg.sv")
+            raise RuntimeError("Could not find 'localparam NB_PERIPHERALS = IDMA + 1;' in ariane_soc_pkg.sv")
         nb_inj = (
             f"// >>>>> MAGE_ATTACH_START: NB_PERIPHERALS >>>>>\n"
-            f"  localparam NB_PERIPHERALS = MageData + 1;\n"
+            f"  localparam NB_PERIPHERALS = Mage + 1;\n"
             f"// ORIG: {nb_periph_target.group(1)}\n"
             f"// <<<<< MAGE_ATTACH_END: NB_PERIPHERALS <<<<<"
         )
         content = content[:nb_periph_target.start()] + nb_inj + content[nb_periph_target.end():]
 
         # C. Lengths
-        gpio_len_target = re.search(r"(localparam\s+logic\[63:0\]\s+GPIOLength\s*=\s*64'h1000\s*;)", content)
-        if not gpio_len_target:
-            raise RuntimeError("Could not find 'GPIOLength' in ariane_soc_pkg.sv")
+        idma_len_target = re.search(r"(localparam\s+logic\[63:0\]\s+IDMALength\s*=\s*64'h1000\s*;)", content)
+        if not idma_len_target:
+            raise RuntimeError("Could not find 'IDMALength' in ariane_soc_pkg.sv")
         len_inj = (
-            f"{gpio_len_target.group(1)}\n"
+            f"{idma_len_target.group(1)}\n"
             f"// >>>>> MAGE_ATTACH_START: LENGTHS >>>>>\n"
-            f"  localparam logic[63:0] MageCtrlLength = 64'h{params['ctrl_len']:X};\n"
-            f"  localparam logic[63:0] MageDataLength = 64'h{params['data_len']:X};\n"
+            f"  localparam logic[63:0] MageLength = 64'h{params['mage_len']:X};\n"
             f"// <<<<< MAGE_ATTACH_END: LENGTHS <<<<<"
         )
-        content = content[:gpio_len_target.start()] + len_inj + content[gpio_len_target.end():]
+        content = content[:idma_len_target.start()] + len_inj + content[idma_len_target.end():]
 
         # D. Base Addresses in soc_bus_start_t
-        gpio_base_target = re.search(r"(GPIOBase\s*=\s*64'h4000_0000\s*,)", content)
-        if not gpio_base_target:
-            raise RuntimeError("Could not find 'GPIOBase' in ariane_soc_pkg.sv")
+        idma_base_target = re.search(r"(IDMABase\s*=\s*64'h6000_0000\s*,)", content)
+        if not idma_base_target:
+            raise RuntimeError("Could not find 'IDMABase' in ariane_soc_pkg.sv")
         base_inj = (
-            f"{gpio_base_target.group(1)}\n"
+            f"{idma_base_target.group(1)}\n"
             f"// >>>>> MAGE_ATTACH_START: BASE_ADDRS >>>>>\n"
-            f"    MageCtrlBase = 64'h{params['ctrl_base']:08X},\n"
-            f"    MageDataBase = 64'h{params['data_base']:08X},\n"
+            f"    MageBase = 64'h{params['mage_base']:08X},\n"
             f"// <<<<< MAGE_ATTACH_END: BASE_ADDRS <<<<<"
         )
-        content = content[:gpio_base_target.start()] + base_inj + content[gpio_base_target.end():]
+        content = content[:idma_base_target.start()] + base_inj + content[idma_base_target.end():]
 
         with open(self.soc_pkg_path, "w", encoding="utf-8") as f:
             f.write(content)
@@ -451,8 +457,7 @@ class MageSoCManager:
             f"{dram_rule_target.group(1)}\n"
             f"// >>>>> MAGE_ATTACH_START: ADDR_MAP >>>>>\n"
             f"    ,\n"
-            f"    '{{ idx: ariane_soc::MageCtrl, start_addr: ariane_soc::MageCtrlBase, end_addr: ariane_soc::MageCtrlBase + ariane_soc::MageCtrlLength }},\n"
-            f"    '{{ idx: ariane_soc::MageData, start_addr: ariane_soc::MageDataBase, end_addr: ariane_soc::MageDataBase + ariane_soc::MageDataLength }}\n"
+            f"    '{{ idx: ariane_soc::Mage, start_addr: ariane_soc::MageBase, end_addr: ariane_soc::MageBase + ariane_soc::MageLength }}\n"
             f"// <<<<< MAGE_ATTACH_END: ADDR_MAP <<<<<"
             f"{dram_rule_target.group(2)}"
         )
@@ -482,15 +487,13 @@ class MageSoCManager:
             f"{uart_bus_target.group(1)}\n\n"
             f"// >>>>> MAGE_ATTACH_START: MAGE_WRAPPER_INST >>>>>\n"
             f"  // ---------------\n"
-            f"  // Mage CGRA (DAE Mode)\n"
+            f"  // Mage CGRA (Unified Native AXI4)\n"
             f"  // ---------------\n"
-            f"  ariane_axi_soc::req_slv_t  mage_ctrl_req,  mage_data_req;\n"
-            f"  ariane_axi_soc::resp_slv_t mage_ctrl_resp, mage_data_resp;\n"
+            f"  ariane_axi_soc::req_slv_t  mage_req;\n"
+            f"  ariane_axi_soc::resp_slv_t mage_resp;\n"
             f"  logic                      mage_intr;\n\n"
-            f"  `AXI_ASSIGN_TO_REQ(mage_ctrl_req, master[ariane_soc::MageCtrl])\n"
-            f"  `AXI_ASSIGN_FROM_RESP(master[ariane_soc::MageCtrl], mage_ctrl_resp)\n\n"
-            f"  `AXI_ASSIGN_TO_REQ(mage_data_req, master[ariane_soc::MageData])\n"
-            f"  `AXI_ASSIGN_FROM_RESP(master[ariane_soc::MageData], mage_data_resp)\n\n"
+            f"  `AXI_ASSIGN_TO_REQ(mage_req, master[ariane_soc::Mage])\n"
+            f"  `AXI_ASSIGN_FROM_RESP(master[ariane_soc::Mage], mage_resp)\n\n"
             f"  mage_axi_wrapper #(\n"
             f"    .AxiAddrWidth ( AXI_ADDRESS_WIDTH            ),\n"
             f"    .AxiDataWidth ( AXI_DATA_WIDTH               ),\n"
@@ -500,13 +503,11 @@ class MageSoCManager:
             f"    .axi_req_t    ( ariane_axi_soc::req_slv_t    ),\n"
             f"    .axi_rsp_t    ( ariane_axi_soc::resp_slv_t   )\n"
             f"  ) i_mage_axi_wrapper (\n"
-            f"    .clk_i           ( clk_i          ),\n"
-            f"    .rst_ni          ( ndmreset_n     ),\n"
-            f"    .axi_req_i       ( mage_data_req  ),\n"
-            f"    .axi_rsp_o       ( mage_data_resp ),\n"
-            f"    .mage_intr_o     ( mage_intr      ),\n"
-            f"    .axi_ctrl_req_i  ( mage_ctrl_req  ),\n"
-            f"    .axi_ctrl_rsp_o  ( mage_ctrl_resp )\n"
+            f"    .clk_i       ( clk_i      ),\n"
+            f"    .rst_ni      ( ndmreset_n ),\n"
+            f"    .axi_req_i   ( mage_req   ),\n"
+            f"    .axi_rsp_o   ( mage_resp  ),\n"
+            f"    .mage_intr_o ( mage_intr  )\n"
             f"  );\n"
             f"// <<<<< MAGE_ATTACH_END: MAGE_WRAPPER_INST <<<<<"
         )
@@ -547,8 +548,8 @@ class MageSoCManager:
                     rel_cfg = str(self.config_path)
                 print(f"  Config: {self.config_path.name} ({rel_cfg})")
                 print(f"  SpM Banks: {params['n_banks']}, Bank Size: {params['num_words']} words ({params['spm_bytes'] / 1024:.1f} KB total)")
-                print(f"  MageCtrl: [0x{params['ctrl_base']:08X} - 0x{params['ctrl_base'] + params['ctrl_len']:08X}]")
-                print(f"  MageData: [0x{params['data_base']:08X} - 0x{params['data_base'] + params['data_len']:08X}]")
+                print(f"  Mage AXI: [0x{params['mage_base']:08X} - 0x{params['mage_base'] + params['mage_len']:08X}] (SpM @ 0x{params['data_base']:08X}, CSR @ 0x{params['ctrl_base']:08X})")
+                print(f"  iDMA AXI: [0x{params['idma_base']:08X} - 0x{params['idma_base'] + params['idma_len']:08X}]")
                 print(f"  PLIC IRQ: Line {params['plic_irq_source']}")
 
                 # Check if Mage RTL/SW matches

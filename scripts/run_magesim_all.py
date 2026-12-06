@@ -87,11 +87,11 @@ def ensure_mage_hardware(expected_cfg_str, root_path):
     )
 
     # 3. Re-verilate CVA6 + Mage SoC
-    # run_cmd(
-    #     ["make", "verilate", "verilator=verilator --no-timing", "target=cv32a60x", "defines="],
-    #     cwd=root_path,
-    #     desc=f"Verilating CVA6 + Mage SoC ({expected_cfg_path.name})...",
-    # )
+    run_cmd(
+        ["make", "verilate", "verilator=verilator --no-timing", "target=cv32a60x", "defines="],
+        cwd=root_path,
+        desc=f"Verilating CVA6 + Mage SoC ({expected_cfg_path.name})...",
+    )
 
 
 def main():
