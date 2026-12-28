@@ -32,6 +32,8 @@ verilator             ?= verilator
 target-options ?=
 # additional defines
 defines        ?=
+# Enable Mage hardware EXEC-cycle performance counter in Verilator simulation (set 0 to disable)
+MAGE_PERF_CNT  ?= 1
 # test name for torture runs (binary name)
 test-location  ?= output/test
 # set to either nothing or -log
@@ -643,7 +645,7 @@ verilate_command := $(verilator) --no-timing verilator_config.vlt               
                     core/cva6_rvfi.sv                                                                            \
                     $(filter-out %.vhd, $(ariane_pkg))                                                           \
                     $(filter-out core/fpu_wrap.sv, $(filter-out %.vhd, $(filter-out %_config_pkg.sv, $(src))))   \
-                    +define+$(defines)$(if $(TRACE_FAST),+VM_TRACE)$(if $(TRACE_COMPACT),+VM_TRACE+VM_TRACE_FST) \
+                    +define+$(defines)$(if $(filter 1,$(MAGE_PERF_CNT)),+MAGE_PERF_CNT)$(if $(TRACE_FAST),+VM_TRACE)$(if $(TRACE_COMPACT),+VM_TRACE+VM_TRACE_FST) \
                     corev_apu/tb/common/mock_uart.sv                                                             \
                     +incdir+corev_apu/axi_node                                                                   \
                     $(if $(verilator_threads), --threads $(verilator_threads))                                   \

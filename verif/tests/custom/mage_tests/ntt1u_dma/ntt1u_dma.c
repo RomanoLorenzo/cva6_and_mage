@@ -76,7 +76,7 @@ static uint32_t start_instret;
 #define N_UNITS               1U        // 1 Computing Unit(s)
 
 /* Twiddle factors from official CRYSTALS-Dilithium repository */
-static const int32_t zetas[N] = {
+static const int32_t zetas[N] __attribute__((aligned(64))) = {
          0,    25847, -2608894,  -518909,   237124,  -777960,  -876248,   466468,
    1826347,  2353451,  -359251, -2091905,  3119733, -2884855,  3111497,  2680103,
    2725464,  1024112, -1079900,  3585928,  -549488, -1119584,  2619752, -2108549,
@@ -113,7 +113,6 @@ static const int32_t zetas[N] = {
 
 int32_t montgomery_reduce(int64_t a);
 void ntt(int32_t a[N]);
-void loadZetasIntoSpM(void);
 void clearPongBanks(void);
 uint32_t compareOutputs(const volatile int32_t *hw, const int32_t *gold, uint32_t len);
 void configureStageIndependentRegs(void);
@@ -133,27 +132,26 @@ int main(void) {
   ntt(gold_out);
 
   REG_BLOCK_SIZE = 0x00000000U;
-  loadZetasIntoSpM();
   clearPongBanks();
 
-  // Set CPU XOR mode for Ping SpM sample access
-  REG_STREAM_XOR_MODE = (1U << 1) | (1U << 0);
-  REG_BLOCK_SIZE = (1U << MAGE_BLOCK_SIZE_CPU_XOR_MODE_BIT) | 1U;
+  uint64_t zeta_src_addr = (uint64_t)(uintptr_t)zetas;
+  uint64_t zeta_dst_addr = (uint64_t)MAGE_BANK_ADDR(4);
+  uint64_t src_addr      = (uint64_t)(uintptr_t)vec_in;
+  uint64_t spm_addr      = (uint64_t)MAGE_DATA_BASE;
+  uint64_t dst_addr      = (uint64_t)DMA_OUT_DRAM_ADDR;
 
-  // Phase 0: Initial SpM sample write via PULP iDMA (1024 B = 128 x 64-bit AXI4 beats)
-  uint64_t src_addr = (uint64_t)(uintptr_t)vec_in;
-  uint64_t spm_addr = (uint64_t)MAGE_DATA_BASE;
-  uint64_t dst_addr = (uint64_t)DMA_OUT_DRAM_ADDR;
-
-  PERF_START();
-  idma_memcpy(spm_addr, src_addr, N * sizeof(uint32_t));
-  PERF_STOP(PHASE_INIT_SPM_WRITE);
-
-  // Phase 1: Stage-independent configuration register write
+  // Phase 1: Stage-independent configuration register write (includes XOR SpM mode setup)
   PERF_START();
   configureStageIndependentRegs();
   asm volatile("fence w, w" ::: "memory");
   PERF_STOP(PHASE_CFG_STAGE_INDEP);
+
+  // Phase 0: Initial SpM write (zetas + input samples) via back-to-back PULP iDMA bursts
+  PERF_START();
+  idma_memcpy_launch(zeta_dst_addr, zeta_src_addr, N * sizeof(uint32_t), 0U);
+  uint32_t tid_spm = idma_memcpy_launch(spm_addr, src_addr, N * sizeof(uint32_t), 0U);
+  idma_wait(tid_spm);
+  PERF_STOP(PHASE_INIT_SPM_WRITE);
 
   for (uint32_t s = 0; s < 8U; s++) {
     PERF_START();
@@ -213,14 +211,6 @@ void ntt(int32_t a[N]) {
       }
     }
   }
-}
-
-void loadZetasIntoSpM(void) {
-  volatile uint32_t *spm_zeta = (volatile uint32_t *)(MAGE_DATA_BASE + 4 * BANK_SIZE_BYTES);
-  for (uint32_t i = 0; i < N; i++) {
-    spm_zeta[i] = (uint32_t)zetas[i];
-  }
-  asm volatile("fence w, w" ::: "memory");
 }
 
 void clearPongBanks(void) {

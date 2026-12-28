@@ -121,7 +121,7 @@ static const int32_t zetas[N] = {
 /* Function prototypes */
 int32_t montgomery_reduce(int64_t a);
 void ntt(int32_t a[N]);
-void loadZetasIntoSpM(void);
+void buildZetasInterleaved(void);
 void clearPongBanks(void);
 uint32_t compareOutputs(const int32_t *hw, const int32_t *gold, uint32_t len);
 void configureStageIndependentRegs(void);
@@ -131,6 +131,7 @@ uint32_t *memcpy_u32 (uint32_t *dest, const uint32_t *src, size_t len);
 static int32_t vec_in[N];
 static int32_t gold_out[N];
 static int32_t hw_out[N];
+static int32_t zetas_interleaved[N_UNITS * N];
 
 int main(void) {
   clear_csr(mcountinhibit, 1); // Unfreeze performance counters
@@ -141,30 +142,28 @@ int main(void) {
     gold_out[i] = vec_in[i];
   }
 
-  // 2. Compute reference Golden Model (CRYSTALS-Dilithium official forward NTT)
+  // 2. Compute reference Golden Model & pre-interleaved zetas table
   ntt(gold_out);
+  buildZetasInterleaved();
 
-  // 3. Preload twiddle factors and clear Pong while linear bank addressing is active
+  // 3. Clear Pong while linear bank addressing is active (debug sentinel, outside timing)
   REG_BLOCK_SIZE = 0x00000000U;
-  loadZetasIntoSpM();
   clearPongBanks();
 
-  // 4. Set CPU XOR mode for Ping SpM sample access
-  REG_STREAM_XOR_MODE = (1U << 1) | (1U << 0);
-  REG_BLOCK_SIZE = (1U << MAGE_BLOCK_SIZE_CPU_XOR_MODE_BIT) | 2U;
-
-  // Phase 1: Initial SpM sample write by the CPU
-  volatile uint32_t *spm_ping = (volatile uint32_t *)MAGE_DATA_BASE;
-  PERF_START();
-  memcpy_u32(spm_ping, vec_in, N);
-  asm volatile("fence w, w" ::: "memory");
-  PERF_STOP(PHASE_INIT_SPM_WRITE);
-
-  // Phase 2: Stage-independent configuration register write
+  // Phase 1: Stage-independent configuration register write (includes XOR/interleaved SpM setup)
   PERF_START();
   configureStageIndependentRegs();
   asm volatile("fence w, w" ::: "memory");
   PERF_STOP(PHASE_CFG_STAGE_INDEP);
+
+  // Phase 0: Initial SpM write (interleaved zetas into Banks 8..9 + vec_in into Ping) by the CPU
+  volatile uint32_t *spm_zeta = MAGE_BANK(8);
+  volatile uint32_t *spm_ping = (volatile uint32_t *)MAGE_DATA_BASE;
+  PERF_START();
+  memcpy_u32((uint32_t *)spm_zeta, (const uint32_t *)zetas_interleaved, N_UNITS * N);
+  memcpy_u32((uint32_t *)spm_ping, (const uint32_t *)vec_in, N);
+  asm volatile("fence w, w" ::: "memory");
+  PERF_STOP(PHASE_INIT_SPM_WRITE);
 
   /* ================= STAGE 0 ================= */
   // Phase 3: Stage 0 stage-dependent configuration register write
@@ -333,14 +332,12 @@ void ntt(int32_t a[N]) {
   }
 }
 
-void loadZetasIntoSpM(void) {
-  volatile uint32_t *spm_zeta0 = MAGE_BANK(8);
-  volatile uint32_t *spm_zeta1 = MAGE_BANK(9);
+void buildZetasInterleaved(void) {
   for (uint32_t i = 0; i < N; i++) {
-    spm_zeta0[i] = (uint32_t)zetas[i];
-    spm_zeta1[i] = (uint32_t)zetas[i];
+    for (uint32_t cu = 0; cu < N_UNITS; cu++) {
+      zetas_interleaved[N_UNITS * i + cu] = zetas[i];
+    }
   }
-  asm volatile("fence w, w" ::: "memory");
 }
 
 void clearPongBanks(void) {

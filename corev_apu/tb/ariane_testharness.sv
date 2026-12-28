@@ -507,10 +507,6 @@ module ariane_testharness #(
     '{ idx: ariane_soc::GPIO,     start_addr: ariane_soc::GPIOBase,     end_addr: ariane_soc::GPIOBase + ariane_soc::GPIOLength         },
     '{ idx: ariane_soc::IDMA,     start_addr: ariane_soc::IDMABase,     end_addr: ariane_soc::IDMABase + ariane_soc::IDMALength         },
     '{ idx: ariane_soc::DRAM,     start_addr: ariane_soc::DRAMBase,     end_addr: ariane_soc::DRAMBase + ariane_soc::DRAMLength         }
-// >>>>> MAGE_ATTACH_START: ADDR_MAP >>>>>
-    ,
-    '{ idx: ariane_soc::Mage, start_addr: ariane_soc::MageBase, end_addr: ariane_soc::MageBase + ariane_soc::MageLength }
-// <<<<< MAGE_ATTACH_END: ADDR_MAP <<<<<
   };
 
   localparam axi_pkg::xbar_cfg_t AXI_XBAR_CFG = '{
@@ -601,9 +597,6 @@ module ariane_testharness #(
     .ethernet  ( master[ariane_soc::Ethernet] ),
     .timer     ( master[ariane_soc::Timer]    ),
     .irq_o     ( irqs                         ),
-// >>>>> MAGE_ATTACH_START: PERIPH_IRQ_CONN >>>>>
-    .mage_irq_i( mage_intr                    ),
-// <<<<< MAGE_ATTACH_END: PERIPH_IRQ_CONN <<<<<
     .rx_i      ( rx                           ),
     .tx_o      ( tx                           ),
     .eth_txck  ( ),
@@ -624,34 +617,6 @@ module ariane_testharness #(
   );
 
   uart_bus #(.BAUD_RATE(115200), .PARITY_EN(0)) i_uart_bus (.rx(tx), .tx(rx), .rx_en(1'b1));
-
-// >>>>> MAGE_ATTACH_START: MAGE_WRAPPER_INST >>>>>
-  // ---------------
-  // Mage CGRA (Unified Native AXI4)
-  // ---------------
-  ariane_axi_soc::req_slv_t  mage_req;
-  ariane_axi_soc::resp_slv_t mage_resp;
-  logic                      mage_intr;
-
-  `AXI_ASSIGN_TO_REQ(mage_req, master[ariane_soc::Mage])
-  `AXI_ASSIGN_FROM_RESP(master[ariane_soc::Mage], mage_resp)
-
-  mage_axi_wrapper #(
-    .AxiAddrWidth ( AXI_ADDRESS_WIDTH            ),
-    .AxiDataWidth ( AXI_DATA_WIDTH               ),
-    .AxiIdWidth   ( ariane_axi_soc::IdWidthSlave ),
-    .AxiUserWidth ( AXI_USER_WIDTH               ),
-    .MaxTrans     ( 4                            ),
-    .axi_req_t    ( ariane_axi_soc::req_slv_t    ),
-    .axi_rsp_t    ( ariane_axi_soc::resp_slv_t   )
-  ) i_mage_axi_wrapper (
-    .clk_i       ( clk_i      ),
-    .rst_ni      ( ndmreset_n ),
-    .axi_req_i   ( mage_req   ),
-    .axi_rsp_o   ( mage_resp  ),
-    .mage_intr_o ( mage_intr  )
-  );
-// <<<<< MAGE_ATTACH_END: MAGE_WRAPPER_INST <<<<<
 
   // ---------------
   // PULP iDMA (64-bit AXI4 SoC DMA)

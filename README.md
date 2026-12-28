@@ -204,9 +204,7 @@ Mage's first release's ([repo](https://github.com/RomanoLorenzo/cva6_and_mage/tr
 Mage's latest release's performance running NTT:
 ![docs/Mage/NTT_results_memcpy.png](docs/Mage/NTT_results_latest.png "Mage's latest release's performance running NTT algorithm")
 
-#### Why such a difference?
-The versions marked as _CPU_ use the CPU to transfer the samples:
-![docs/Mage/ntt1u_AXI_write_transanction.png](docs/Mage/ntt1u_AXI_write_transanction.png "CPU-Mage transfer of NTT samples")
+*Note: the measurement methodology has been updated from the first to the second graph. The second one uses a stricter methodology, therefore its numbers represent a worst-case measure.*
 
-The versions marked as _iDMA_ use the [iDMA](https://github.com/pulp-platform/iDMA) to transfer the samples:
-![docs/Mage/ntt1u_dma_AXI_write_transanction.png](docs/Mage/ntt1u_dma_AXI_write_transanction.png "DMA-Mage transfer of NTT samples")
+#### Why such a difference?
+The versions marked as _CPU_ use the CPU to transfer the samples. The versions marked as _Shadow_ use [iDMA](https://github.com/pulp-platform/iDMA) and Shadow CSRs to transfer the samples and the CSR values.
