@@ -207,4 +207,4 @@ Mage's latest release's performance running NTT:
 *Note: the measurement methodology has been updated from the first to the second graph. The second one uses a stricter methodology, therefore its numbers represent a worst-case measure.*
 
 #### Why such a difference?
-The versions marked as _CPU_ use the CPU to transfer the samples. The versions marked as _Shadow_ use [iDMA](https://github.com/pulp-platform/iDMA) and Shadow CSRs to transfer the samples and the CSR values.
+The versions marked as _CPU_ use the CPU to transfer the samples. The versions marked as _Shadow -O3 -funroll_ use Shadow CSRs and the maximum available optimization for the Interrupt Service Routine (ISR).

@@ -1,8 +1,8 @@
 {
   "params": {
     "note": "This block contains general information and configuration parameters for the graph. Note: All the paths are relative to the root directory, not the one of this file.",
-    "graph_title": "Forward NTT Performance Profiling: CVA6 Gold (-O3 -funroll-loops) vs. Mage CGRA (PULP iDMA vs. Shadow CSR + PLIC)\nClock Cycles (mcycle) & Retired Instructions (minstret) Across 7 Test Configurations",
-    "zoom_title": "Zoomed View: PULP iDMA vs. Zero-Copy Shadow CSR + PLIC Pipelining (1U, 2U, 4U)",
+    "graph_title": "Forward NTT Performance Profiling: CVA6 Gold (-O3 -funroll-loops) vs. Mage CGRA Shadow CSR + PLIC (-O0 vs. -O3 -funroll-loops)\nClock Cycles (mcycle) & Retired Instructions (minstret) Across 7 Test Configurations",
+    "zoom_title": "Zoomed View: Zero-Copy Shadow CSR + PLIC Pipelining — Unoptimized (-O0) vs. Optimized (-O3 -funroll-loops) Across 1U, 2U, 4U",
     "dest_path": "scripts/",
     "filename": "NTT_results.png",
     "DRAMBASE": "0x80000000",
@@ -41,8 +41,8 @@
     "annotations": {
       "segment_label_min_cycles": 2500,
       "segment_label_min_instr": 2000,
-      "segment_label_min_cycles_zoom": 350,
-      "segment_label_min_instr_zoom": 350,
+      "segment_label_min_cycles_zoom": 250,
+      "segment_label_min_instr_zoom": 200,
       "segment_label_fontsize": 7.5,
       "total_label_offset_ratio": 0.01,
       "total_label_fontsize": 8.0,
@@ -77,7 +77,7 @@
     "gold_ntt_O4": {
       "srcfile": "verif/tests/custom/mage_tests/gold_ntt/gold_ntt.c",
       "optimization": 4,
-      "logfile": "verif/sim/out_2026-12-17/veri-testharness_sim/gold_ntt_opt4.cv32a60x.log",
+      "logfile": "verif/sim/out_2026-12-28/veri-testharness_sim/gold_ntt_opt4.cv32a60x.log",
       "label": "Gold NTT\n(-O3 -funroll)",
       "zoom": false,
       "speedup_with_respect_to": ["gold_ntt_O4"],
@@ -90,51 +90,11 @@
         }
       ]
     },
-    "ntt1u_dma": {
-      "srcfile": "verif/tests/custom/mage_tests/ntt1u_dma/ntt1u_dma.c",
-      "optimization": 0,
-      "logfile": "verif/sim/out_2026-12-17/veri-testharness_sim/ntt1u_dma_opt0.cv32a60x.log",
-      "label": "NTT 1U\n(iDMA)",
-      "zoom": true,
-      "speedup_with_respect_to": ["gold_ntt_O4"],
-      "stacks": [
-        {
-          "meaning": "SpM Write",
-          "cycles_data": [12],
-          "retinstr_data": "auto",
-          "color": "#3498DB"
-        },
-        {
-          "meaning": "Stage-Independent Configuration",
-          "cycles_data": [14],
-          "retinstr_data": "auto",
-          "color": "#E67E22"
-        },
-        {
-          "meaning": "Stage-Dependent Configuration",
-          "cycles_data": [16, 20, 24, 28, 32, 36, 40, 44],
-          "retinstr_data": "auto",
-          "color": "#E74C3C"
-        },
-        {
-          "meaning": "Stage Execution",
-          "cycles_data": [18, 22, 26, 30, 34, 38, 42, 46],
-          "retinstr_data": "auto",
-          "color": "#2ECC71"
-        },
-        {
-          "meaning": "SpM Read",
-          "cycles_data": [48],
-          "retinstr_data": "auto",
-          "color": "#9B59B6"
-        }
-      ]
-    },
-    "ntt1u_shadow": {
+    "ntt1u_shadow_O0": {
       "srcfile": "verif/tests/custom/mage_tests/ntt1u_shadow/ntt1u_shadow.c",
       "optimization": 0,
-      "logfile": "verif/sim/out_2026-12-17/veri-testharness_sim/ntt1u_shadow_opt0.cv32a60x.log",
-      "label": "NTT 1U\n(Shadow)",
+      "logfile": "verif/sim/out_2026-12-28/veri-testharness_sim/ntt1u_shadow_opt0.cv32a60x.log",
+      "label": "NTT 1U Shadow\n(-O0)",
       "zoom": true,
       "speedup_with_respect_to": ["gold_ntt_O4"],
       "stacks": [
@@ -170,11 +130,11 @@
         }
       ]
     },
-    "ntt2u_dma": {
-      "srcfile": "verif/tests/custom/mage_tests/ntt2u_dma/ntt2u_dma.c",
-      "optimization": 0,
-      "logfile": "verif/sim/out_2026-12-17/veri-testharness_sim/ntt2u_dma_opt0.cv32a60x.log",
-      "label": "NTT 2U\n(iDMA)",
+    "ntt1u_shadow_O4": {
+      "srcfile": "verif/tests/custom/mage_tests/ntt1u_shadow/ntt1u_shadow.c",
+      "optimization": 4,
+      "logfile": "verif/sim/out_2026-12-28/veri-testharness_sim/ntt1u_shadow_opt4.cv32a60x.log",
+      "label": "NTT 1U Shadow\n(-O3 -funroll)",
       "zoom": true,
       "speedup_with_respect_to": ["gold_ntt_O4"],
       "stacks": [
@@ -210,11 +170,11 @@
         }
       ]
     },
-    "ntt2u_shadow": {
+    "ntt2u_shadow_O0": {
       "srcfile": "verif/tests/custom/mage_tests/ntt2u_shadow/ntt2u_shadow.c",
       "optimization": 0,
-      "logfile": "verif/sim/out_2026-12-17/veri-testharness_sim/ntt2u_shadow_opt0.cv32a60x.log",
-      "label": "NTT 2U\n(Shadow)",
+      "logfile": "verif/sim/out_2026-12-28/veri-testharness_sim/ntt2u_shadow_opt0.cv32a60x.log",
+      "label": "NTT 2U Shadow\n(-O0)",
       "zoom": true,
       "speedup_with_respect_to": ["gold_ntt_O4"],
       "stacks": [
@@ -250,11 +210,11 @@
         }
       ]
     },
-    "ntt4u_dma": {
-      "srcfile": "verif/tests/custom/mage_tests/ntt4u_dma/ntt4u_dma.c",
-      "optimization": 0,
-      "logfile": "verif/sim/out_2026-12-17/veri-testharness_sim/ntt4u_dma_opt0.cv32a60x.log",
-      "label": "NTT 4U\n(iDMA)",
+    "ntt2u_shadow_O4": {
+      "srcfile": "verif/tests/custom/mage_tests/ntt2u_shadow/ntt2u_shadow.c",
+      "optimization": 4,
+      "logfile": "verif/sim/out_2026-12-28/veri-testharness_sim/ntt2u_shadow_opt4.cv32a60x.log",
+      "label": "NTT 2U Shadow\n(-O3 -funroll)",
       "zoom": true,
       "speedup_with_respect_to": ["gold_ntt_O4"],
       "stacks": [
@@ -290,11 +250,51 @@
         }
       ]
     },
-    "ntt4u_shadow": {
+    "ntt4u_shadow_O0": {
       "srcfile": "verif/tests/custom/mage_tests/ntt4u_shadow/ntt4u_shadow.c",
       "optimization": 0,
-      "logfile": "verif/sim/out_2026-12-17/veri-testharness_sim/ntt4u_shadow_opt0.cv32a60x.log",
-      "label": "NTT 4U\n(Shadow)",
+      "logfile": "verif/sim/out_2026-12-28/veri-testharness_sim/ntt4u_shadow_opt0.cv32a60x.log",
+      "label": "NTT 4U Shadow\n(-O0)",
+      "zoom": true,
+      "speedup_with_respect_to": ["gold_ntt_O4"],
+      "stacks": [
+        {
+          "meaning": "SpM Write",
+          "cycles_data": [12],
+          "retinstr_data": "auto",
+          "color": "#3498DB"
+        },
+        {
+          "meaning": "Stage-Independent Configuration",
+          "cycles_data": [14],
+          "retinstr_data": "auto",
+          "color": "#E67E22"
+        },
+        {
+          "meaning": "Stage-Dependent Configuration",
+          "cycles_data": [16, 20, 24, 28, 32, 36, 40, 44],
+          "retinstr_data": "auto",
+          "color": "#E74C3C"
+        },
+        {
+          "meaning": "Stage Execution",
+          "cycles_data": [18, 22, 26, 30, 34, 38, 42, 46],
+          "retinstr_data": "auto",
+          "color": "#2ECC71"
+        },
+        {
+          "meaning": "SpM Read",
+          "cycles_data": [48],
+          "retinstr_data": "auto",
+          "color": "#9B59B6"
+        }
+      ]
+    },
+    "ntt4u_shadow_O4": {
+      "srcfile": "verif/tests/custom/mage_tests/ntt4u_shadow/ntt4u_shadow.c",
+      "optimization": 4,
+      "logfile": "verif/sim/out_2026-12-28/veri-testharness_sim/ntt4u_shadow_opt4.cv32a60x.log",
+      "label": "NTT 4U Shadow\n(-O3 -funroll)",
       "zoom": true,
       "speedup_with_respect_to": ["gold_ntt_O4"],
       "stacks": [
