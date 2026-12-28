@@ -332,7 +332,7 @@ void buildAllStageImages(void) {
       img[w] = 0U;
     }
 
-    IMG_SET(img, MAGE_GEN_CFG_REG_OFFSET,         (1U << 18) | 1U);
+    IMG_SET(img, MAGE_GEN_CFG_REG_OFFSET,         (1U << 18) | 0U);
     IMG_SET(img, MAGE_ILB_HWL_REG_OFFSET,         0x00000000U);
     IMG_SET(img, MAGE_BLOCK_SIZE_REG_OFFSET,      (1U << MAGE_BLOCK_SIZE_CPU_XOR_MODE_BIT) | 3U);
     IMG_SET(img, MAGE_INC_HWL_REG_OFFSET,         0x01010101U);

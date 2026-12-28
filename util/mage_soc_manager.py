@@ -491,7 +491,8 @@ class MageSoCManager:
             f"  // ---------------\n"
             f"  ariane_axi_soc::req_slv_t  mage_req;\n"
             f"  ariane_axi_soc::resp_slv_t mage_resp;\n"
-            f"  logic                      mage_intr;\n\n"
+            f"  logic                      mage_intr;\n"
+            f"  logic                      mage_stage_done;\n\n"
             f"  `AXI_ASSIGN_TO_REQ(mage_req, master[ariane_soc::Mage])\n"
             f"  `AXI_ASSIGN_FROM_RESP(master[ariane_soc::Mage], mage_resp)\n\n"
             f"  mage_axi_wrapper #(\n"
@@ -503,15 +504,28 @@ class MageSoCManager:
             f"    .axi_req_t    ( ariane_axi_soc::req_slv_t    ),\n"
             f"    .axi_rsp_t    ( ariane_axi_soc::resp_slv_t   )\n"
             f"  ) i_mage_axi_wrapper (\n"
-            f"    .clk_i       ( clk_i      ),\n"
-            f"    .rst_ni      ( ndmreset_n ),\n"
-            f"    .axi_req_i   ( mage_req   ),\n"
-            f"    .axi_rsp_o   ( mage_resp  ),\n"
-            f"    .mage_intr_o ( mage_intr  )\n"
+            f"    .clk_i             ( clk_i           ),\n"
+            f"    .rst_ni            ( ndmreset_n      ),\n"
+            f"    .axi_req_i         ( mage_req        ),\n"
+            f"    .axi_rsp_o         ( mage_resp       ),\n"
+            f"    .mage_intr_o       ( mage_intr       ),\n"
+            f"    .mage_stage_done_o ( mage_stage_done )\n"
             f"  );\n"
             f"// <<<<< MAGE_ATTACH_END: MAGE_WRAPPER_INST <<<<<"
         )
         content = content[:uart_bus_target.start()] + wrapper_inj + content[uart_bus_target.end():]
+
+        # D. Wire mage_stage_done to PULP iDMA hardware trigger input
+        idma_trig_target = re.search(r"(assign\s+idma_ext_trig\s*=\s*1'b0\s*;)", content)
+        if not idma_trig_target:
+            raise RuntimeError("Could not find 'assign idma_ext_trig = 1'b0;' in ariane_testharness.sv")
+        trig_inj = (
+            f"// >>>>> MAGE_ATTACH_START: IDMA_TRIG_CONN >>>>>\n"
+            f"  assign idma_ext_trig = mage_stage_done;\n"
+            f"// ORIG: {idma_trig_target.group(1)}\n"
+            f"// <<<<< MAGE_ATTACH_END: IDMA_TRIG_CONN <<<<<"
+        )
+        content = content[:idma_trig_target.start()] + trig_inj + content[idma_trig_target.end():]
 
         with open(self.testharness_path, "w", encoding="utf-8") as f:
             f.write(content)

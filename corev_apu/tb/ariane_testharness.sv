@@ -626,6 +626,9 @@ module ariane_testharness #(
   ariane_axi::req_t          idma_mst_req;
   ariane_axi::resp_t         idma_mst_resp;
   logic                      idma_busy;
+  logic                      idma_ext_trig;
+
+  assign idma_ext_trig = 1'b0;
 
   `AXI_ASSIGN_TO_REQ(idma_cfg_req, master[ariane_soc::IDMA])
   `AXI_ASSIGN_FROM_RESP(master[ariane_soc::IDMA], idma_cfg_resp)
@@ -654,6 +657,7 @@ module ariane_testharness #(
     .axi_cfg_rsp_o ( idma_cfg_resp ),
     .axi_mst_req_o ( idma_mst_req  ),
     .axi_mst_rsp_i ( idma_mst_resp ),
+    .trig_i        ( idma_ext_trig ),
     .busy_o        ( idma_busy     )
   );
 

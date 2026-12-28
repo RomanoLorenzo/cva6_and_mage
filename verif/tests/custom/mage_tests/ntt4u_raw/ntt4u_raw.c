@@ -795,7 +795,7 @@ uint32_t compareOutputs(const int32_t *hw, const int32_t *gold, uint32_t len) {
 }
 
 void configureStageIndependentRegs(void) {
-  REG_GEN_CFG = (1U << 18) | 1U;
+  REG_GEN_CFG = (1U << 18) | 0U;
   REG_BLOCK_SIZE = (1U << MAGE_BLOCK_SIZE_CPU_XOR_MODE_BIT) | 3U;
   REG_STREAM_XOR_MODE = (1U << 1) | (1U << 0);
   REG_ILB_HWL = 0x00000000U;
